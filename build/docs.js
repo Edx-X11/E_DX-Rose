@@ -19,7 +19,7 @@ function readme() {
     'many ports, so your terminal, editor, desktop, browser and your own designs can all match.\n\n';
   r += '## Contents\n\n- [The palette](#the-palette)\n- [Roles: which colour to use for what](#roles-which-colour-to-use-for-what)\n- [Ports](#ports)\n' +
     CATALOG.map(function (g) { return '  - [' + g.group + '](#' + g.group.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/ /g, '-') + ')'; }).join('\n') +
-    '\n- [Using it in your own UI](#using-it-in-your-own-ui)\n- [Making changes](#making-changes)\n- [Licence](#licence)\n\n';
+    '\n- [Using it in your own UI](#using-it-in-your-own-ui)\n- [Making changes](#making-changes)\n- [Credits](#credits)\n- [Licence](#licence)\n\n';
   r += '## The palette\n\n';
   P.groups.forEach(function (g) {
     r += '### ' + g.name + '\n\n' + g.about + '\n\n| | Name | Hex | RGB | Use it for |\n|---|---|---|---|---|\n';
@@ -49,6 +49,7 @@ function readme() {
     'For anything else, `ports/web/json/edx-rose.json` has every colour with its RGB value, and `palette.json` is the source of truth.\n\n' +
     '## Making changes\n\nAll ports are generated. Change `palette.json` (or a generator in `build/ports/`), then:\n\n```sh\nnode build/build.js        # remake ports/, README.md and site/\npython3 tests/validate.py  # parse every port, check contrast, load the Vim scheme in Vim\n```\n\n' +
     'CI runs both and fails if `ports/` is out of date. Ideas for new ports are welcome: add a generator in `build/ports/`, a line in `build/catalog.js`, and open a pull request.\n\n' +
+    '## Credits\n\n- **[E_DX](https://github.com/Edx-X11)** (Edx-X11): creator of E_DX Rose, its colours and the apps it came from.\n- Built with [Claude](https://claude.ai) (Anthropic).\n\n' +
     '## Licence\n\n[MIT](LICENSE) © ' + P.author + '. Inspired by [Nord](https://www.nordtheme.com/) and [Nordic](https://github.com/EliverLara/Nordic); no files from either are used.\n';
   return r;
 }

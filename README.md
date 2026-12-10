@@ -18,6 +18,7 @@ E_DX Rose started as the theme of the E_DX weather app and EDX Screen Terminal P
   - [Apps](#apps)
 - [Using it in your own UI](#using-it-in-your-own-ui)
 - [Making changes](#making-changes)
+- [Credits](#credits)
 - [Licence](#licence)
 
 ## The palette
@@ -227,6 +228,11 @@ python3 tests/validate.py  # parse every port, check contrast, load the Vim sche
 ```
 
 CI runs both and fails if `ports/` is out of date. Ideas for new ports are welcome: add a generator in `build/ports/`, a line in `build/catalog.js`, and open a pull request.
+
+## Credits
+
+- **[E_DX](https://github.com/Edx-X11)** (Edx-X11): creator of E_DX Rose, its colours and the apps it came from.
+- Built with [Claude](https://claude.ai) (Anthropic).
 
 ## Licence
 
