@@ -1,0 +1,87 @@
+{
+  "manifest_version": 3,
+  "name": "E_DX Rose",
+  "version": "1.0.0",
+  "description": "A warm, dark rose palette: deep rose-black backgrounds, soft blush text and weather-coloured signals. Made for the EDX Live Weather apps and E_DX SCREEN TERMINAL PLUS.",
+  "theme": {
+    "colors": {
+      "frame": [
+        15,
+        8,
+        12
+      ],
+      "frame_inactive": [
+        15,
+        8,
+        12
+      ],
+      "frame_incognito": [
+        15,
+        8,
+        12
+      ],
+      "toolbar": [
+        22,
+        12,
+        18
+      ],
+      "tab_text": [
+        255,
+        244,
+        246
+      ],
+      "tab_background_text": [
+        185,
+        160,
+        167
+      ],
+      "bookmark_text": [
+        241,
+        223,
+        227
+      ],
+      "ntp_background": [
+        22,
+        12,
+        18
+      ],
+      "ntp_text": [
+        241,
+        223,
+        227
+      ],
+      "ntp_link": [
+        243,
+        193,
+        201
+      ],
+      "omnibox_background": [
+        36,
+        19,
+        27
+      ],
+      "omnibox_text": [
+        241,
+        223,
+        227
+      ],
+      "toolbar_button_icon": [
+        185,
+        160,
+        167
+      ],
+      "button_background": [
+        51,
+        26,
+        38
+      ]
+    },
+    "tints": {
+      "buttons": [
+        -1,
+        -1,
+        -1
+      ]
+    }
+  }
+}

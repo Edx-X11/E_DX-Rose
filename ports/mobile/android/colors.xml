@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- E_DX Rose 1.0.0 (https://github.com/Edx-X11/E_DX-Rose, MIT) -->
+<resources>
+    <color name="edx_night0">#0f080c</color>
+    <color name="edx_night1">#160c12</color>
+    <color name="edx_night2">#24131b</color>
+    <color name="edx_night3">#331a26</color>
+    <color name="edx_night4">#4a2735</color>
+    <color name="edx_petal0">#9e8c99</color>
+    <color name="edx_petal1">#b9a0a7</color>
+    <color name="edx_petal2">#f1dfe3</color>
+    <color name="edx_petal3">#fff4f6</color>
+    <color name="edx_bloom0">#c46b78</color>
+    <color name="edx_bloom1">#e7a3ad</color>
+    <color name="edx_bloom2">#f3c1c9</color>
+    <color name="edx_storm">#c45478</color>
+    <color name="edx_red">#ec7a98</color>
+    <color name="edx_amber">#f0a359</color>
+    <color name="edx_green">#8fd6a5</color>
+    <color name="edx_cyan">#78c2c0</color>
+    <color name="edx_blue">#6694d9</color>
+    <color name="edx_sky">#8cb0e8</color>
+    <color name="edx_lilac">#b9a0f0</color>
+    <color name="edx_dusk">#8c6bc7</color>
+    <color name="edx_snow">#e0e6f5</color>
+    <color name="edx_background">@color/edx_night1</color>
+    <color name="edx_surface">@color/edx_night2</color>
+    <color name="edx_raised">@color/edx_night3</color>
+    <color name="edx_frame">@color/edx_night0</color>
+    <color name="edx_border">@color/edx_night4</color>
+    <color name="edx_text">@color/edx_petal2</color>
+    <color name="edx_text_muted">@color/edx_petal1</color>
+    <color name="edx_text_faint">@color/edx_petal0</color>
+    <color name="edx_text_bright">@color/edx_petal3</color>
+    <color name="edx_accent">@color/edx_bloom1</color>
+    <color name="edx_accent_strong">@color/edx_bloom0</color>
+    <color name="edx_link">@color/edx_bloom2</color>
+    <color name="edx_error">@color/edx_red</color>
+    <color name="edx_danger">@color/edx_storm</color>
+    <color name="edx_warning">@color/edx_amber</color>
+    <color name="edx_success">@color/edx_green</color>
+    <color name="edx_info">@color/edx_blue</color>
+    <color name="edx_cursor">@color/edx_bloom1</color>
+    <color name="edx_selection">@color/edx_night3</color>
+    <color name="edx_selection_text">@color/edx_petal3</color>
+</resources>

@@ -1,0 +1,23 @@
+{
+  "name": "E_DX Rose",
+  "background": "#160c12",
+  "foreground": "#f1dfe3",
+  "cursorColor": "#e7a3ad",
+  "selectionBackground": "#4a2735",
+  "black": "#24131b",
+  "red": "#ec7a98",
+  "green": "#8fd6a5",
+  "yellow": "#f0a359",
+  "blue": "#6694d9",
+  "purple": "#e7a3ad",
+  "cyan": "#78c2c0",
+  "white": "#f1dfe3",
+  "brightBlack": "#8a7682",
+  "brightRed": "#f59ab2",
+  "brightGreen": "#a9e4bb",
+  "brightYellow": "#f5c07f",
+  "brightBlue": "#8cb0e8",
+  "brightPurple": "#f3c1c9",
+  "brightCyan": "#9ad9d6",
+  "brightWhite": "#fff4f6"
+}

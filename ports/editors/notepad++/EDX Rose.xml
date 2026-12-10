@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- E_DX Rose 1.0.0 (https://github.com/Edx-X11/E_DX-Rose, MIT) -->
+<NotepadPlus>
+    <LexerStyles>
+        <LexerType name="cpp" desc="C++" ext="">
+            <WordsStyle name="DEFAULT" styleID="11" fgColor="F1DFE3" bgColor="160C12" fontStyle="0" />
+            <WordsStyle name="INSTRUCTION WORD" styleID="5" fgColor="E7A3AD" bgColor="160C12" fontStyle="0" />
+            <WordsStyle name="TYPE WORD" styleID="16" fgColor="78C2C0" bgColor="160C12" fontStyle="0" />
+            <WordsStyle name="NUMBER" styleID="4" fgColor="F0A359" bgColor="160C12" fontStyle="0" />
+            <WordsStyle name="STRING" styleID="6" fgColor="8FD6A5" bgColor="160C12" fontStyle="0" />
+            <WordsStyle name="CHARACTER" styleID="7" fgColor="8FD6A5" bgColor="160C12" fontStyle="0" />
+            <WordsStyle name="OPERATOR" styleID="10" fgColor="B9A0A7" bgColor="160C12" fontStyle="0" />
+            <WordsStyle name="COMMENT" styleID="1" fgColor="9E8C99" bgColor="160C12" fontStyle="2" />
+            <WordsStyle name="COMMENT LINE" styleID="2" fgColor="9E8C99" bgColor="160C12" fontStyle="2" />
+            <WordsStyle name="COMMENT DOC" styleID="3" fgColor="9E8C99" bgColor="160C12" fontStyle="2" />
+            <WordsStyle name="PREPROCESSOR" styleID="9" fgColor="B9A0F0" bgColor="160C12" fontStyle="0" />
+        </LexerType>
+    </LexerStyles>
+    <GlobalStyles>
+        <WidgetStyle name="Default Style" styleID="32" fgColor="F1DFE3" bgColor="160C12" fontStyle="0" />
+        <WidgetStyle name="Global override" styleID="0" fgColor="F1DFE3" bgColor="160C12" fontStyle="0" />
+        <WidgetStyle name="Current line background colour" styleID="0" fgColor="F1DFE3" bgColor="24131B" fontStyle="0" />
+        <WidgetStyle name="Selected text colour" styleID="0" fgColor="FFF4F6" bgColor="76404A" fontStyle="0" />
+        <WidgetStyle name="Caret colour" styleID="2069" fgColor="E7A3AD" bgColor="160C12" fontStyle="0" />
+        <WidgetStyle name="Line number margin" styleID="33" fgColor="9E8C99" bgColor="160C12" fontStyle="0" />
+        <WidgetStyle name="Fold margin" styleID="0" fgColor="9E8C99" bgColor="160C12" fontStyle="0" />
+        <WidgetStyle name="Brace highlight style" styleID="34" fgColor="F3C1C9" bgColor="331A26" fontStyle="0" />
+        <WidgetStyle name="Find Mark Style" styleID="31" fgColor="160C12" bgColor="F0A359" fontStyle="0" />
+        <WidgetStyle name="Indent guideline style" styleID="37" fgColor="331A26" bgColor="160C12" fontStyle="0" />
+        <WidgetStyle name="Edge colour" styleID="0" fgColor="331A26" bgColor="160C12" fontStyle="0" />
+    </GlobalStyles>
+</NotepadPlus>

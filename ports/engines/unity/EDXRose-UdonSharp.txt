@@ -1,0 +1,23 @@
+// E_DX Rose 1.0.0: paste into an UdonSharpBehaviour as serialized fields
+[SerializeField] private Color night0 = new Color(0.0588f, 0.0314f, 0.0471f, 1f);
+[SerializeField] private Color night1 = new Color(0.0863f, 0.0471f, 0.0706f, 1f);
+[SerializeField] private Color night2 = new Color(0.1412f, 0.0745f, 0.1059f, 1f);
+[SerializeField] private Color night3 = new Color(0.2000f, 0.1020f, 0.1490f, 1f);
+[SerializeField] private Color night4 = new Color(0.2902f, 0.1529f, 0.2078f, 1f);
+[SerializeField] private Color petal0 = new Color(0.6196f, 0.5490f, 0.6000f, 1f);
+[SerializeField] private Color petal1 = new Color(0.7255f, 0.6275f, 0.6549f, 1f);
+[SerializeField] private Color petal2 = new Color(0.9451f, 0.8745f, 0.8902f, 1f);
+[SerializeField] private Color petal3 = new Color(1.0000f, 0.9569f, 0.9647f, 1f);
+[SerializeField] private Color bloom0 = new Color(0.7686f, 0.4196f, 0.4706f, 1f);
+[SerializeField] private Color bloom1 = new Color(0.9059f, 0.6392f, 0.6784f, 1f);
+[SerializeField] private Color bloom2 = new Color(0.9529f, 0.7569f, 0.7882f, 1f);
+[SerializeField] private Color storm = new Color(0.7686f, 0.3294f, 0.4706f, 1f);
+[SerializeField] private Color red = new Color(0.9255f, 0.4784f, 0.5961f, 1f);
+[SerializeField] private Color amber = new Color(0.9412f, 0.6392f, 0.3490f, 1f);
+[SerializeField] private Color green = new Color(0.5608f, 0.8392f, 0.6471f, 1f);
+[SerializeField] private Color cyan = new Color(0.4706f, 0.7608f, 0.7529f, 1f);
+[SerializeField] private Color blue = new Color(0.4000f, 0.5804f, 0.8510f, 1f);
+[SerializeField] private Color sky = new Color(0.5490f, 0.6902f, 0.9098f, 1f);
+[SerializeField] private Color lilac = new Color(0.7255f, 0.6275f, 0.9412f, 1f);
+[SerializeField] private Color dusk = new Color(0.5490f, 0.4196f, 0.7804f, 1f);
+[SerializeField] private Color snow = new Color(0.8784f, 0.9020f, 0.9608f, 1f);

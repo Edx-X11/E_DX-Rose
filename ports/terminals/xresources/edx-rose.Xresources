@@ -1,0 +1,22 @@
+! E_DX Rose 1.0.0
+! https://github.com/Edx-X11/E_DX-Rose (MIT). Made by build/build.js from palette.json.
+
+*.foreground: #f1dfe3
+*.background: #160c12
+*.cursorColor: #e7a3ad
+*.color0: #24131b
+*.color1: #ec7a98
+*.color2: #8fd6a5
+*.color3: #f0a359
+*.color4: #6694d9
+*.color5: #e7a3ad
+*.color6: #78c2c0
+*.color7: #f1dfe3
+*.color8: #8a7682
+*.color9: #f59ab2
+*.color10: #a9e4bb
+*.color11: #f5c07f
+*.color12: #8cb0e8
+*.color13: #f3c1c9
+*.color14: #9ad9d6
+*.color15: #fff4f6

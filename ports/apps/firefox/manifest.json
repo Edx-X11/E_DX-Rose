@@ -1,0 +1,51 @@
+{
+  "manifest_version": 2,
+  "name": "E_DX Rose",
+  "version": "1.0.0",
+  "description": "A warm, dark rose palette: deep rose-black backgrounds, soft blush text and weather-coloured signals. Made for the EDX Live Weather apps and E_DX SCREEN TERMINAL PLUS.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "edx-rose@edx-x11.github.io",
+      "strict_min_version": "91.0"
+    }
+  },
+  "theme": {
+    "colors": {
+      "frame": "#0f080c",
+      "frame_inactive": "#0f080c",
+      "tab_background_text": "#f1dfe3",
+      "tab_selected": "#160c12",
+      "tab_text": "#fff4f6",
+      "tab_line": "#e7a3ad",
+      "tab_loading": "#e7a3ad",
+      "toolbar": "#160c12",
+      "toolbar_text": "#f1dfe3",
+      "toolbar_field": "#24131b",
+      "toolbar_field_text": "#f1dfe3",
+      "toolbar_field_border": "#4a2735",
+      "toolbar_field_focus": "#24131b",
+      "toolbar_field_border_focus": "#e7a3ad",
+      "toolbar_field_highlight": "#c46b78",
+      "toolbar_field_highlight_text": "#fff4f6",
+      "toolbar_top_separator": "#0f080c",
+      "toolbar_bottom_separator": "#4a2735",
+      "toolbar_vertical_separator": "#4a2735",
+      "popup": "#24131b",
+      "popup_text": "#f1dfe3",
+      "popup_border": "#4a2735",
+      "popup_highlight": "#331a26",
+      "popup_highlight_text": "#fff4f6",
+      "sidebar": "#24131b",
+      "sidebar_text": "#f1dfe3",
+      "sidebar_border": "#4a2735",
+      "sidebar_highlight": "#331a26",
+      "sidebar_highlight_text": "#fff4f6",
+      "icons": "#b9a0a7",
+      "icons_attention": "#e7a3ad",
+      "ntp_background": "#160c12",
+      "ntp_text": "#f1dfe3",
+      "button_background_hover": "#331a26",
+      "button_background_active": "#4a2735"
+    }
+  }
+}

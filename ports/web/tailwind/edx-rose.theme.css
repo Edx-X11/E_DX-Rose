@@ -1,0 +1,47 @@
+/* E_DX Rose 1.0.0: Tailwind CSS v4 theme
+/* https://github.com/Edx-X11/E_DX-Rose (MIT). Made by build/build.js from palette.json. */
+/* @import "tailwindcss"; @import "./edx-rose.theme.css"; then bg-edx-night1, text-edx-text... */
+@theme {
+  --color-edx-night0: #0f080c;
+  --color-edx-night1: #160c12;
+  --color-edx-night2: #24131b;
+  --color-edx-night3: #331a26;
+  --color-edx-night4: #4a2735;
+  --color-edx-petal0: #9e8c99;
+  --color-edx-petal1: #b9a0a7;
+  --color-edx-petal2: #f1dfe3;
+  --color-edx-petal3: #fff4f6;
+  --color-edx-bloom0: #c46b78;
+  --color-edx-bloom1: #e7a3ad;
+  --color-edx-bloom2: #f3c1c9;
+  --color-edx-storm: #c45478;
+  --color-edx-red: #ec7a98;
+  --color-edx-amber: #f0a359;
+  --color-edx-green: #8fd6a5;
+  --color-edx-cyan: #78c2c0;
+  --color-edx-blue: #6694d9;
+  --color-edx-sky: #8cb0e8;
+  --color-edx-lilac: #b9a0f0;
+  --color-edx-dusk: #8c6bc7;
+  --color-edx-snow: #e0e6f5;
+  --color-edx-background: #160c12;
+  --color-edx-surface: #24131b;
+  --color-edx-raised: #331a26;
+  --color-edx-frame: #0f080c;
+  --color-edx-border: #4a2735;
+  --color-edx-text: #f1dfe3;
+  --color-edx-text-muted: #b9a0a7;
+  --color-edx-text-faint: #9e8c99;
+  --color-edx-text-bright: #fff4f6;
+  --color-edx-accent: #e7a3ad;
+  --color-edx-accent-strong: #c46b78;
+  --color-edx-link: #f3c1c9;
+  --color-edx-error: #ec7a98;
+  --color-edx-danger: #c45478;
+  --color-edx-warning: #f0a359;
+  --color-edx-success: #8fd6a5;
+  --color-edx-info: #6694d9;
+  --color-edx-cursor: #e7a3ad;
+  --color-edx-selection: #331a26;
+  --color-edx-selection-text: #fff4f6;
+}

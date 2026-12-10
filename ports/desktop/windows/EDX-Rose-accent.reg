@@ -1,0 +1,14 @@
+Windows Registry Editor Version 5.00
+
+; E_DX Rose 1.0.0 accent colour for Windows 10/11. Double-click to apply, then sign out and in.
+; https://github.com/Edx-X11/E_DX-Rose
+
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Accent]
+"AccentPalette"=hex:f3,c1,c9,00,e7,a3,ad,00,e7,a3,ad,00,c4,6b,78,00,c4,6b,78,00,87,4a,54,00,5c,32,3b,00,c4,54,78,00
+"StartColorMenu"=dword:ff544a87
+"AccentColorMenu"=dword:ff786bc4
+
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\DWM]
+"AccentColor"=dword:ff786bc4
+"ColorizationColor"=dword:c4786bc4
+"ColorPrevalence"=dword:00000001

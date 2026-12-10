@@ -1,0 +1,31 @@
+# E_DX Rose 1.0.0
+# https://github.com/Edx-X11/E_DX-Rose (MIT). Made by build/build.js from palette.json.
+
+[colors]
+foreground = "#f1dfe3"
+background = "#160c12"
+cursor_bg = "#e7a3ad"
+cursor_fg = "#160c12"
+cursor_border = "#e7a3ad"
+selection_fg = "#fff4f6"
+selection_bg = "#4a2735"
+scrollbar_thumb = "#4a2735"
+split = "#4a2735"
+ansi = ["#24131b", "#ec7a98", "#8fd6a5", "#f0a359", "#6694d9", "#e7a3ad", "#78c2c0", "#f1dfe3"]
+brights = ["#8a7682", "#f59ab2", "#a9e4bb", "#f5c07f", "#8cb0e8", "#f3c1c9", "#9ad9d6", "#fff4f6"]
+
+[colors.tab_bar]
+background = "#0f080c"
+
+[colors.tab_bar.active_tab]
+bg_color = "#e7a3ad"
+fg_color = "#160c12"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#24131b"
+fg_color = "#b9a0a7"
+
+[metadata]
+name = "E_DX Rose"
+author = "E_DX (Edx-X11)"
+origin_url = "https://github.com/Edx-X11/E_DX-Rose"

@@ -1,0 +1,29 @@
+// E_DX Rose 1.0.0 for fastfetch: fastfetch -c edx-rose.jsonc
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "display": {
+    "color": {
+      "keys": "38;2;231;163;173",
+      "title": "38;2;243;193;201",
+      "separator": "38;2;158;140;153"
+    },
+    "separator": "  "
+  },
+  "modules": [
+    "title",
+    "separator",
+    "os",
+    "kernel",
+    "packages",
+    "shell",
+    "de",
+    "wm",
+    "terminal",
+    "cpu",
+    "gpu",
+    "memory",
+    "disk",
+    "break",
+    "colors"
+  ]
+}

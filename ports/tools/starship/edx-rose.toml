@@ -1,0 +1,41 @@
+# E_DX Rose 1.0.0
+# https://github.com/Edx-X11/E_DX-Rose (MIT). Made by build/build.js from palette.json.
+# Merge into ~/.config/starship.toml
+palette = "edx_rose"
+
+[palettes.edx_rose]
+night0 = "#0f080c"
+night1 = "#160c12"
+night2 = "#24131b"
+night3 = "#331a26"
+night4 = "#4a2735"
+petal0 = "#9e8c99"
+petal1 = "#b9a0a7"
+petal2 = "#f1dfe3"
+petal3 = "#fff4f6"
+bloom0 = "#c46b78"
+bloom1 = "#e7a3ad"
+bloom2 = "#f3c1c9"
+storm = "#c45478"
+red = "#ec7a98"
+amber = "#f0a359"
+green = "#8fd6a5"
+cyan = "#78c2c0"
+blue = "#6694d9"
+sky = "#8cb0e8"
+lilac = "#b9a0f0"
+dusk = "#8c6bc7"
+snow = "#e0e6f5"
+
+[character]
+success_symbol = "[❯](bold bloom1)"
+error_symbol = "[❯](bold red)"
+
+[directory]
+style = "bold sky"
+
+[git_branch]
+style = "bold lilac"
+
+[git_status]
+style = "amber"

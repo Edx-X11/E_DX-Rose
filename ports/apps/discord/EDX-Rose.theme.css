@@ -1,0 +1,60 @@
+/**
+ * @name E_DX Rose
+ * @author E_DX (Edx-X11)
+ * @version 1.0.0
+ * @description A warm, dark rose palette: deep rose-black backgrounds, soft blush text and weather-coloured signals. Made for the EDX Live Weather apps and E_DX SCREEN TERMINAL PLUS.
+ * @source https://github.com/Edx-X11/E_DX-Rose
+ */
+
+.theme-dark, .theme-darker, .theme-midnight, :root {
+  --background-primary: #160c12 !important;
+  --background-secondary: #24131b !important;
+  --background-secondary-alt: #0f080c !important;
+  --background-tertiary: #0f080c !important;
+  --background-floating: #0f080c !important;
+  --background-accent: #c46b78 !important;
+  --background-modifier-hover: #331a2699 !important;
+  --background-modifier-active: #331a26 !important;
+  --background-modifier-selected: #331a26 !important;
+  --background-modifier-accent: #4a2735 !important;
+  --channeltextarea-background: #24131b !important;
+  --text-normal: #f1dfe3 !important;
+  --text-muted: #b9a0a7 !important;
+  --text-link: #f3c1c9 !important;
+  --header-primary: #fff4f6 !important;
+  --header-secondary: #b9a0a7 !important;
+  --interactive-normal: #b9a0a7 !important;
+  --interactive-hover: #f1dfe3 !important;
+  --interactive-active: #fff4f6 !important;
+  --interactive-muted: #9e8c99 !important;
+  --channels-default: #b9a0a7 !important;
+  --brand-experiment: #c46b78 !important;
+  --brand-500: #c46b78 !important;
+  --brand-560: #c46b78 !important;
+  --scrollbar-thin-thumb: #4a2735 !important;
+  --scrollbar-auto-thumb: #4a2735 !important;
+  --scrollbar-auto-track: #24131b !important;
+  --status-danger: #c45478 !important;
+  --status-positive: #8fd6a5 !important;
+  --status-warning: #f0a359 !important;
+  --mention-background: #e7a3ad1f !important;
+  --bg-base-primary: #160c12 !important;
+  --bg-base-secondary: #24131b !important;
+  --bg-base-tertiary: #0f080c !important;
+  --bg-surface-overlay: #0f080c !important;
+  --bg-surface-raised: #24131b !important;
+  --bg-mod-subtle: #331a2699 !important;
+  --bg-mod-strong: #331a26 !important;
+  --bg-brand: #c46b78 !important;
+  --text-default: #f1dfe3 !important;
+  --text-subtle: #b9a0a7 !important;
+  --text-strong: #fff4f6 !important;
+  --text-brand: #e7a3ad !important;
+  --border-subtle: #4a2735 !important;
+  --border-faint: #331a26 !important;
+  --chat-background-default: #160c12 !important;
+  --input-background-default: #24131b !important;
+  --control-brand-foreground: #e7a3ad !important;
+  --app-frame-background: #0f080c !important;
+}
+::selection { background: #c46b788c; color: #fff4f6; }

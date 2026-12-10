@@ -1,0 +1,61 @@
+name: Check and publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Vim (to load the Vim colour scheme for real)
+        run: sudo apt-get update -q && sudo apt-get install -y -q vim
+      - name: Generated files match palette.json
+        run: node build/build.js --check
+      - name: Every port parses and the palette is readable
+        run: python3 tests/validate.py
+      - name: Package the VS Code theme
+        run: cd ports/editors/vscode && npx --yes @vscode/vsce@3 package --allow-missing-repository --skip-license -o ../../../edx-rose.vsix
+      - uses: actions/upload-artifact@v4
+        with:
+          name: edx-rose-vscode
+          path: edx-rose.vsix
+
+  pages:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble the site
+        run: |
+          mkdir -p _site
+          cp site/index.html _site/
+          cp ports/web/css/edx-rose.css ports/design/swatches.svg ports/web/json/edx-rose.json _site/
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
