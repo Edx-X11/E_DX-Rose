@@ -40,7 +40,8 @@ function readme() {
     g.items.forEach(function (i) { r += '| [' + i[0] + '](ports/' + i[1].split('/').map(encodeURIComponent).join('/') + ') | ' + i[2].replace(/\|/g, '\\|') + ' |\n'; });
     r += '\n';
   });
-  r += '## Using it in your own UI\n\nThe quickest way is the CSS file:\n\n```css\n@import url("https://edx-x11.github.io/E_DX-Rose/edx-rose.css");\n\nbody   { background: var(--edx-background); color: var(--edx-text); }\n.card  { background: var(--edx-surface); border: 1px solid var(--edx-border); }\n.muted { color: var(--edx-text-muted); }\na, .accent { color: var(--edx-accent); }\nbutton { background: var(--edx-accent-strong); color: var(--edx-text-bright); }\n```\n\n' +
+  r += '## Using it in your own UI\n\n**Downloads:** every port, a zip per group, the VS Code `.vsix` and the swatch files are on the [Releases page](' + REPO + '/releases/latest). ' +
+    '**npm:** `npm install @edx-x11/edx-rose --registry=https://npm.pkg.github.com` gives you the CSS, SCSS, Less, Tailwind, JSON and design tokens (`@edx-x11/edx-rose/css`, `/scss`, `/tailwind`...).\n\nThe quickest way is the CSS file:\n\n```css\n@import url("https://edx-x11.github.io/E_DX-Rose/edx-rose.css");\n\nbody   { background: var(--edx-background); color: var(--edx-text); }\n.card  { background: var(--edx-surface); border: 1px solid var(--edx-border); }\n.muted { color: var(--edx-text-muted); }\na, .accent { color: var(--edx-accent); }\nbutton { background: var(--edx-accent-strong); color: var(--edx-text-bright); }\n```\n\n' +
     'A few rules keep things looking like ' + P.name + ':\n\n' +
     '- Backgrounds step up from `night0` (frame) to `night1` (page) to `night2` (cards) to `night3` (hover, selection). Use `night4` only for borders.\n' +
     '- Body text is `petal2`; secondary text `petal1`; hints `petal0`. Keep `petal3` for headings and text on pink buttons.\n' +

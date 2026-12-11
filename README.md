@@ -197,6 +197,8 @@ Every file is in [`ports/`](ports). Download the repo as a [zip](https://github.
 
 ## Using it in your own UI
 
+**Downloads:** every port, a zip per group, the VS Code `.vsix` and the swatch files are on the [Releases page](https://github.com/Edx-X11/E_DX-Rose/releases/latest). **npm:** `npm install @edx-x11/edx-rose --registry=https://npm.pkg.github.com` gives you the CSS, SCSS, Less, Tailwind, JSON and design tokens (`@edx-x11/edx-rose/css`, `/scss`, `/tailwind`...).
+
 The quickest way is the CSS file:
 
 ```css
