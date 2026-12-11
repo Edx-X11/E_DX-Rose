@@ -1,0 +1,90 @@
+# Publishes a release of E_DX Rose: the files on the Releases page and the npm package
+# @edx-x11/edx-rose on GitHub Packages. Actions -> Release -> Run workflow (leave the version
+# empty to use the one in palette.json), or push a tag like v1.0.0.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version (empty = the version in palette.json)"
+        required: false
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+  packages: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@edx-x11'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pick the version
+        run: |
+          PV=$(node -p "require('./palette.json').version")
+          V="${{ inputs.version }}"
+          [ -z "$V" ] && [ "${GITHUB_REF_TYPE}" = tag ] && V="${GITHUB_REF_NAME#v}"
+          [ -z "$V" ] && V="$PV"
+          [[ "$V" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Version must look like 1.2.3"; exit 1; }
+          if [ "$V" != "$PV" ]; then echo "::error::palette.json says $PV. Change its version to $V (and rebuild) first, so every port carries the same number."; exit 1; fi
+          if gh release view "v$V" >/dev/null 2>&1; then echo "::error::v$V is already released. Raise the version in palette.json."; exit 1; fi
+          echo "VERSION=$V" >> "$GITHUB_ENV"
+      - name: Check everything first
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q vim zip
+          node build/build.js --check
+          python3 tests/validate.py
+      - name: Build the release files and the package
+        run: |
+          node build/package.js "$VERSION"
+          (cd ports/editors/vscode && npx --yes @vscode/vsce@3 package --allow-missing-repository --skip-license -o "../../../dist/files/EDX-Rose-$VERSION.vsix")
+          (cd dist/npm && npm pack --pack-destination ../files)
+          (cd dist/files && sha256sum * > SHA256SUMS)
+          ls -l dist/files
+      - name: Publish the package (GitHub Packages)
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist/npm
+          if npm view "@edx-x11/edx-rose@$VERSION" version >/dev/null 2>&1; then echo "Package $VERSION already published"; else npm publish; fi
+      - name: Publish the release
+        run: |
+          cat > notes.md <<NOTES
+          ## E_DX Rose $VERSION
+
+          One dark rose palette, ported to terminals, desktops, editors, design tools, game engines, phones and apps.
+          Install steps for every port: [README](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}#ports) · [wiki](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/wiki)
+
+          | Download | What it is |
+          |---|---|
+          | \`EDX-Rose-$VERSION-all-ports.zip\` | Every port |
+          | \`EDX-Rose-$VERSION-<group>.zip\` | One group: terminals, desktop, editors, tools, web, design, engines, mobile, apps |
+          | \`EDX-Rose-$VERSION.vsix\` | VS Code theme (Extensions → ⋯ → Install from VSIX) |
+          | \`EDX-Rose.ase\` · \`EDX-Rose.gpl\` | Swatches for Adobe / Affinity · GIMP, Inkscape, Krita |
+          | \`edx-rose.css\` · \`edx-rose.json\` · \`edx-rose.tokens.json\` | CSS variables · every colour as data · design tokens (Figma, Penpot) |
+          | \`edx-rose-windows-terminal.json\` · \`EDXRose.colors\` · \`EDX_Rose.icls\` · \`EDX-Rose.itermcolors\` | Windows Terminal · KDE Plasma · JetBrains · iTerm2 |
+          | \`edx-x11-edx-rose-$VERSION.tgz\` | The npm package as a file |
+          | \`SHA256SUMS\` | Checksums |
+
+          **npm package** (GitHub Packages): \`npm install @edx-x11/edx-rose --registry=https://npm.pkg.github.com\`
+
+          MIT licence · by [E_DX](https://github.com/Edx-X11)
+          NOTES
+          sed -i 's/^          //' notes.md
+          gh release create "v$VERSION" --title "E_DX Rose $VERSION" --notes-file notes.md --target "$GITHUB_SHA" dist/files/*
