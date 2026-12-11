@@ -1,0 +1,39 @@
+# Makes the wiki from palette.json and build/catalog.js (build/wiki.js) and publishes it.
+name: Publish wiki
+
+on:
+  push:
+    branches: [main]
+    paths: ['palette.json', 'build/**', '.github/workflows/wiki.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wiki
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Write the wiki pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git" ../wiki-repo; then
+            echo "::error::The wiki doesn't exist yet. Open the Wiki tab, click 'Create the first page', save it, then run this again."
+            exit 1
+          fi
+          find ../wiki-repo -maxdepth 1 -name '*.md' -delete
+          node build/wiki.js ../wiki-repo
+          cd ../wiki-repo
+          git add -A
+          if git diff --cached --quiet; then echo "Wiki already up to date."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Update wiki from ${GITHUB_SHA::7}"
+          git push
