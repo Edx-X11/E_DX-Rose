@@ -57,7 +57,7 @@ module.exports = [
     ['SwiftUI', 'mobile/swiftui', 'Copy `EDXRose.swift` into your app and use `EDXRose.accent`.']
   ] },
   { group: 'Apps', items: [
-    ['Discord (Vencord, BetterDiscord, Equicord)', 'apps/discord', 'Copy `EDX-Rose.theme.css` into your client mod\'s themes folder and turn it on. Covers the old and 2024+ Discord colour names.'],
+    ['Discord (Vencord, BetterDiscord, Equicord)', 'apps/discord', 'Copy `EDX-Rose.theme.css` into your client mod\'s themes folder and turn it on. Covers the old, 2024 and 2025 (visual refresh) colour names, on the Dark, Darker and Midnight themes, with a rose-glow background. The Spotify player (Vencord/Equicord **SpotifyControls**, or BetterDiscord SpotifyControls) becomes an E_DX card with a rose progress bar. To use your own picture, set `--edx-bg` at the top of the file to `url("...") center / cover fixed`.'],
     ['Firefox', 'apps/firefox', '`about:debugging` → This Firefox → Load Temporary Add-on → `manifest.json`. To keep it, zip the folder and sign it on addons.mozilla.org.'],
     ['Chrome, Edge, Brave, Vivaldi', 'apps/chromium', '`chrome://extensions` → Developer mode → Load unpacked → pick the `chromium` folder.'],
     ['Spotify (Spicetify)', 'apps/spicetify', 'Copy the `EDXRose` folder to `spicetify config-dir`/Themes, then `spicetify config current_theme EDXRose color_scheme EDXRose && spicetify apply`.'],

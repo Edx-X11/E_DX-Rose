@@ -5,24 +5,71 @@ const L = require('../lib');
 const { P, c, ansi, rgb, header, mix, alpha } = L;
 
 function discord() {
+  const rgba = function (hex, a) { return 'rgba(' + rgb(hex).join(', ') + ', ' + a + ')'; };
+  // Discord renames its colour variables often: this sets the old names, the 2024 names and the
+  // 2025 "visual refresh" names, for the dark, darker and midnight themes.
   const v = {
-    '--background-primary': c.background, '--background-secondary': c.surface, '--background-secondary-alt': c.frame, '--background-tertiary': c.frame,
-    '--background-floating': c.frame, '--background-accent': c.accentStrong, '--background-modifier-hover': alpha(c.raised, 0.6), '--background-modifier-active': c.raised,
-    '--background-modifier-selected': c.raised, '--background-modifier-accent': c.border, '--channeltextarea-background': c.surface,
-    '--text-normal': c.text, '--text-muted': c.textMuted, '--text-link': c.link, '--header-primary': c.textBright, '--header-secondary': c.textMuted,
-    '--interactive-normal': c.textMuted, '--interactive-hover': c.text, '--interactive-active': c.textBright, '--interactive-muted': c.textFaint,
-    '--channels-default': c.textMuted, '--brand-experiment': c.accentStrong, '--brand-500': c.accentStrong, '--brand-560': c.bloom0,
-    '--scrollbar-thin-thumb': c.border, '--scrollbar-auto-thumb': c.border, '--scrollbar-auto-track': c.surface,
-    '--status-danger': c.danger, '--status-positive': c.success, '--status-warning': c.warning, '--mention-background': alpha(c.bloom1, 0.12),
-    // Newer Discord (2024+) variable names
-    '--bg-base-primary': c.background, '--bg-base-secondary': c.surface, '--bg-base-tertiary': c.frame, '--bg-surface-overlay': c.frame, '--bg-surface-raised': c.surface,
-    '--bg-mod-subtle': alpha(c.raised, 0.6), '--bg-mod-strong': c.raised, '--bg-brand': c.accentStrong, '--text-default': c.text, '--text-subtle': c.textMuted,
-    '--text-strong': c.textBright, '--text-brand': c.accent, '--border-subtle': c.border, '--border-faint': c.raised, '--chat-background-default': c.background,
-    '--input-background-default': c.surface, '--control-brand-foreground': c.accent, '--app-frame-background': c.frame
+    // surfaces, see-through so the E_DX Rose background shows behind them
+    '--background-base-lowest': rgba(c.frame, 0.72), '--background-base-lower': rgba(c.background, 0.62), '--background-base-low': rgba(c.surface, 0.62),
+    '--background-surface-high': rgba(c.surface, 0.9), '--background-surface-higher': rgba(c.raised, 0.92), '--background-surface-highest': c.raised,
+    '--background-primary': rgba(c.background, 0.62), '--background-secondary': rgba(c.surface, 0.62), '--background-secondary-alt': rgba(c.frame, 0.72),
+    '--background-tertiary': rgba(c.frame, 0.72), '--background-floating': c.frame, '--background-nested-floating': c.surface,
+    '--bg-base-primary': rgba(c.background, 0.62), '--bg-base-secondary': rgba(c.surface, 0.62), '--bg-base-tertiary': rgba(c.frame, 0.72),
+    '--bg-surface-overlay': c.frame, '--bg-surface-raised': c.surface, '--bg-overlay-1': rgba(c.surface, 0.6), '--bg-overlay-2': rgba(c.surface, 0.6), '--bg-overlay-3': rgba(c.surface, 0.6),
+    '--bg-overlay-4': rgba(c.frame, 0.7), '--bg-overlay-5': rgba(c.frame, 0.7), '--bg-overlay-6': rgba(c.frame, 0.7), '--bg-overlay-chat': 'transparent', '--bg-overlay-home': 'transparent',
+    '--chat-background': 'transparent', '--chat-background-default': 'transparent', '--home-background': 'transparent', '--app-background-frame': rgba(c.frame, 0.72),
+    '--app-frame-background': rgba(c.frame, 0.72), '--app-frame-border': rgba(c.border, 0.6), '--modal-background': c.surface, '--modal-footer-background': c.frame,
+    '--input-background': rgba(c.frame, 0.85), '--input-background-default': rgba(c.frame, 0.85), '--channeltextarea-background': rgba(c.surface, 0.92),
+    '--card-primary-bg': rgba(c.surface, 0.85), '--card-secondary-bg': rgba(c.raised, 0.85), '--user-profile-overlay-background': rgba(c.surface, 0.9),
+    '--background-message-hover': rgba(c.raised, 0.35), '--background-message-highlight': rgba(c.bloom1, 0.12), '--background-mentioned': rgba(c.amber, 0.1),
+    '--background-modifier-hover': rgba(c.raised, 0.55), '--background-modifier-active': rgba(c.raised, 0.8), '--background-modifier-selected': rgba(c.raised, 0.9),
+    '--background-modifier-accent': rgba(c.border, 0.8), '--background-mod-subtle': rgba(c.raised, 0.45), '--background-mod-normal': rgba(c.raised, 0.7), '--background-mod-strong': c.raised,
+    '--bg-mod-faint': rgba(c.raised, 0.3), '--bg-mod-subtle': rgba(c.raised, 0.45), '--bg-mod-strong': c.raised, '--bg-brand': c.accentStrong, '--background-accent': c.accentStrong,
+    // text and icons
+    '--text-default': c.text, '--text-normal': c.text, '--text-strong': c.textBright, '--text-subtle': c.textMuted, '--text-muted': c.textMuted, '--text-low-contrast': c.textFaint,
+    '--header-primary': c.textBright, '--header-secondary': c.textMuted, '--text-link': c.link, '--text-brand': c.accent, '--text-positive': c.success, '--text-warning': c.warning, '--text-danger': c.error,
+    '--channels-default': c.textMuted, '--channel-icon': c.textFaint, '--icon-default': c.petal1, '--icon-muted': c.textFaint, '--icon-strong': c.textBright, '--icon-subtle': c.textMuted,
+    '--interactive-normal': c.petal1, '--interactive-hover': c.text, '--interactive-active': c.textBright, '--interactive-muted': c.textFaint, '--interactive-text-default': c.petal1,
+    '--interactive-text-hover': c.text, '--interactive-text-active': c.textBright, '--interactive-icon-default': c.petal1, '--interactive-icon-hover': c.text, '--interactive-icon-active': c.textBright,
+    '--mention-foreground': c.bloom2, '--mention-background': rgba(c.bloom1, 0.16), '--control-brand-foreground': c.accent, '--control-brand-foreground-new': c.accent,
+    // the brand scale (buttons, toggles, unread pills) goes rose
+    '--brand-experiment': c.accentStrong, '--brand-experiment-560': c.bloom0, '--brand-500': c.accentStrong, '--brand-560': c.bloom0, '--brand-600': c.storm, '--brand-360': c.bloom1, '--brand-400': c.bloom1,
+    '--button-filled-brand-background': c.accentStrong, '--button-filled-brand-background-hover': c.bloom0, '--button-filled-brand-text': c.textBright,
+    '--button-secondary-background': c.raised, '--button-secondary-background-hover': c.border,
+    // lines, status, scrollbars
+    '--border-faint': rgba(c.border, 0.5), '--border-subtle': rgba(c.border, 0.8), '--border-normal': c.border, '--border-strong': c.petal0,
+    '--status-positive': c.success, '--status-positive-background': c.success, '--status-warning': c.warning, '--status-warning-background': c.warning,
+    '--status-danger': c.danger, '--status-danger-background': c.danger, '--green-360': c.success, '--red-400': c.red, '--yellow-300': c.amber,
+    '--scrollbar-thin-thumb': c.border, '--scrollbar-auto-thumb': c.border, '--scrollbar-auto-track': 'transparent', '--scrollbar-auto-scrollbar-color-thumb': c.border,
+    // Vencord's Spotify player uses this for its progress bar and buttons
+    '--vc-spotify-green': c.bloom1
   };
-  const body = '.theme-dark, .theme-darker, .theme-midnight, :root {\n' + Object.keys(v).map(function (k) { return '  ' + k + ': ' + v[k] + ' !important;'; }).join('\n') + '\n}\n' +
-    '::selection { background: ' + alpha(c.accentStrong, 0.55) + '; color: ' + c.textBright + '; }\n';
-  return { 'apps/discord/EDX-Rose.theme.css': '/**\n * @name ' + P.name + '\n * @author ' + P.author + '\n * @version ' + P.version + '\n * @description ' + P.description + '\n * @source ' + P.homepage + '\n */\n\n' + body };
+  const css = [];
+  css.push('/* ---- Your background. Swap the gradient for a picture if you like:\n   --edx-bg: url("https://example.com/your-picture.jpg") center / cover fixed; */');
+  css.push(':root {\n  --edx-bg:\n    radial-gradient(1200px 700px at 12% -10%, ' + rgba(c.bloom0, 0.38) + ', transparent 60%),\n    radial-gradient(900px 600px at 105% 15%, ' + rgba(c.dusk, 0.28) + ', transparent 60%),\n    radial-gradient(1100px 800px at 60% 120%, ' + rgba(c.storm, 0.26) + ', transparent 60%),\n    linear-gradient(160deg, ' + c.background + ' 0%, ' + c.frame + ' 100%);\n}');
+  css.push('#app-mount, #app-mount > [class*="appMount"], [class*="appAsidePanelWrapper"] { background: var(--edx-bg) !important; background-attachment: fixed !important; }');
+  css.push(':root, .theme-dark, .theme-darker, .theme-midnight, .visual-refresh, .visual-refresh.theme-dark, .visual-refresh.theme-midnight {\n' +
+    Object.keys(v).map(function (k) { return '  ' + k + ': ' + v[k] + ' !important;'; }).join('\n') + '\n}');
+  css.push('::selection { background: ' + rgba(c.accentStrong, 0.55) + '; color: ' + c.textBright + '; }');
+  css.push('/* E_DX signature: a rose bar along the top of panels */\n[class*="userPopout"], [class*="userProfileInner"], [class*="outer_"][class*="user-profile"], [class*="focusLock"] [role="dialog"] { border-top: 3px solid ' + c.accent + ' !important; }');
+  css.push('/* ---- Spotify player (Vencord / Equicord SpotifyControls): an E_DX card that wraps the player */\n' +
+    '#vc-spotify-player {\n  margin: 6px 8px 4px !important;\n  padding: 10px 10px 8px !important;\n  border-radius: 10px !important;\n  border: 1px solid ' + rgba(c.border, 0.9) + ' !important;\n  border-top: 3px solid ' + c.accent + ' !important;\n' +
+    '  background: linear-gradient(135deg, ' + rgba(c.raised, 0.92) + ', ' + rgba(c.surface, 0.92) + ' 55%, ' + rgba(c.storm, 0.35) + ') !important;\n  box-shadow: 0 6px 20px ' + rgba(c.night0, 0.55) + ' !important;\n  overflow: hidden;\n}\n' +
+    '#vc-spotify-player img, #vc-spotify-album-image { border-radius: 6px !important; box-shadow: 0 0 0 1px ' + rgba(c.bloom1, 0.35) + ' !important; }\n' +
+    '#vc-spotify-song-title, #vc-spotify-player [class*="song-title"] { color: ' + c.textBright + ' !important; font-weight: 600 !important; }\n' +
+    '#vc-spotify-player [class*="artist"], #vc-spotify-player [class*="album"], #vc-spotify-titles a { color: ' + c.petal1 + ' !important; }\n' +
+    '#vc-spotify-player [class*="time"] { color: ' + c.textMuted + ' !important; font-variant-numeric: tabular-nums; }\n' +
+    '#vc-spotify-player button, .vc-spotify-button { color: ' + c.petal1 + ' !important; border-radius: 6px !important; }\n' +
+    '#vc-spotify-player button:hover, .vc-spotify-button:hover { color: ' + c.textBright + ' !important; background: ' + rgba(c.bloom1, 0.16) + ' !important; }\n' +
+    '#vc-spotify-player [class*="button-active"], .vc-spotify-button-active { color: ' + c.bloom1 + ' !important; }\n' +
+    '#vc-spotify-progress-bar [class*="bar"] { background: ' + rgba(c.border, 0.9) + ' !important; }\n' +
+    '#vc-spotify-progress-bar [class*="barFill"], #vc-spotify-progress-bar [class*="fill"] { background: linear-gradient(90deg, ' + c.bloom0 + ', ' + c.bloom1 + ') !important; }\n' +
+    '#vc-spotify-progress-bar [class*="grabber"] { background: ' + c.bloom2 + ' !important; border-color: ' + c.bloom1 + ' !important; }');
+  css.push('/* BetterDiscord SpotifyControls (DevilBro) */\n[class*="spotify-controls"], .spotify-controls { border-top: 3px solid ' + c.accent + ' !important; border-radius: 10px !important;\n  background: linear-gradient(135deg, ' + rgba(c.raised, 0.92) + ', ' + rgba(c.surface, 0.92) + ') !important; }\n' +
+    '[class*="spotify-controls"] [class*="bar-fill"], [class*="spotify-controls"] [class*="barFill"] { background: ' + c.bloom1 + ' !important; }');
+  css.push('/* the account panel under it matches */\nsection[class*="panels_"] { background: ' + rgba(c.frame, 0.85) + ' !important; border-top: 1px solid ' + rgba(c.border, 0.8) + ' !important; }');
+  return { 'apps/discord/EDX-Rose.theme.css': '/**\n * @name ' + P.name + '\n * @author ' + P.author + '\n * @version ' + P.version + '\n * @description ' + P.description +
+    ' Covers the Spotify player (Vencord/Equicord SpotifyControls, BetterDiscord SpotifyControls).\n * @source ' + P.homepage + '\n */\n\n' + css.join('\n\n') + '\n' };
 }
 
 function browsers() {

@@ -2,59 +2,174 @@
  * @name E_DX Rose
  * @author E_DX (Edx-X11)
  * @version 1.0.0
- * @description A warm, dark rose palette: deep rose-black backgrounds, soft blush text and weather-coloured signals. Made for the EDX Live Weather apps and E_DX SCREEN TERMINAL PLUS.
+ * @description A warm, dark rose palette: deep rose-black backgrounds, soft blush text and weather-coloured signals. Made for the EDX Live Weather apps and E_DX SCREEN TERMINAL PLUS. Covers the Spotify player (Vencord/Equicord SpotifyControls, BetterDiscord SpotifyControls).
  * @source https://github.com/Edx-X11/E_DX-Rose
  */
 
-.theme-dark, .theme-darker, .theme-midnight, :root {
-  --background-primary: #160c12 !important;
-  --background-secondary: #24131b !important;
-  --background-secondary-alt: #0f080c !important;
-  --background-tertiary: #0f080c !important;
+/* ---- Your background. Swap the gradient for a picture if you like:
+   --edx-bg: url("https://example.com/your-picture.jpg") center / cover fixed; */
+
+:root {
+  --edx-bg:
+    radial-gradient(1200px 700px at 12% -10%, rgba(196, 107, 120, 0.38), transparent 60%),
+    radial-gradient(900px 600px at 105% 15%, rgba(140, 107, 199, 0.28), transparent 60%),
+    radial-gradient(1100px 800px at 60% 120%, rgba(196, 84, 120, 0.26), transparent 60%),
+    linear-gradient(160deg, #160c12 0%, #0f080c 100%);
+}
+
+#app-mount, #app-mount > [class*="appMount"], [class*="appAsidePanelWrapper"] { background: var(--edx-bg) !important; background-attachment: fixed !important; }
+
+:root, .theme-dark, .theme-darker, .theme-midnight, .visual-refresh, .visual-refresh.theme-dark, .visual-refresh.theme-midnight {
+  --background-base-lowest: rgba(15, 8, 12, 0.72) !important;
+  --background-base-lower: rgba(22, 12, 18, 0.62) !important;
+  --background-base-low: rgba(36, 19, 27, 0.62) !important;
+  --background-surface-high: rgba(36, 19, 27, 0.9) !important;
+  --background-surface-higher: rgba(51, 26, 38, 0.92) !important;
+  --background-surface-highest: #331a26 !important;
+  --background-primary: rgba(22, 12, 18, 0.62) !important;
+  --background-secondary: rgba(36, 19, 27, 0.62) !important;
+  --background-secondary-alt: rgba(15, 8, 12, 0.72) !important;
+  --background-tertiary: rgba(15, 8, 12, 0.72) !important;
   --background-floating: #0f080c !important;
+  --background-nested-floating: #24131b !important;
+  --bg-base-primary: rgba(22, 12, 18, 0.62) !important;
+  --bg-base-secondary: rgba(36, 19, 27, 0.62) !important;
+  --bg-base-tertiary: rgba(15, 8, 12, 0.72) !important;
+  --bg-surface-overlay: #0f080c !important;
+  --bg-surface-raised: #24131b !important;
+  --bg-overlay-1: rgba(36, 19, 27, 0.6) !important;
+  --bg-overlay-2: rgba(36, 19, 27, 0.6) !important;
+  --bg-overlay-3: rgba(36, 19, 27, 0.6) !important;
+  --bg-overlay-4: rgba(15, 8, 12, 0.7) !important;
+  --bg-overlay-5: rgba(15, 8, 12, 0.7) !important;
+  --bg-overlay-6: rgba(15, 8, 12, 0.7) !important;
+  --bg-overlay-chat: transparent !important;
+  --bg-overlay-home: transparent !important;
+  --chat-background: transparent !important;
+  --chat-background-default: transparent !important;
+  --home-background: transparent !important;
+  --app-background-frame: rgba(15, 8, 12, 0.72) !important;
+  --app-frame-background: rgba(15, 8, 12, 0.72) !important;
+  --app-frame-border: rgba(74, 39, 53, 0.6) !important;
+  --modal-background: #24131b !important;
+  --modal-footer-background: #0f080c !important;
+  --input-background: rgba(15, 8, 12, 0.85) !important;
+  --input-background-default: rgba(15, 8, 12, 0.85) !important;
+  --channeltextarea-background: rgba(36, 19, 27, 0.92) !important;
+  --card-primary-bg: rgba(36, 19, 27, 0.85) !important;
+  --card-secondary-bg: rgba(51, 26, 38, 0.85) !important;
+  --user-profile-overlay-background: rgba(36, 19, 27, 0.9) !important;
+  --background-message-hover: rgba(51, 26, 38, 0.35) !important;
+  --background-message-highlight: rgba(231, 163, 173, 0.12) !important;
+  --background-mentioned: rgba(240, 163, 89, 0.1) !important;
+  --background-modifier-hover: rgba(51, 26, 38, 0.55) !important;
+  --background-modifier-active: rgba(51, 26, 38, 0.8) !important;
+  --background-modifier-selected: rgba(51, 26, 38, 0.9) !important;
+  --background-modifier-accent: rgba(74, 39, 53, 0.8) !important;
+  --background-mod-subtle: rgba(51, 26, 38, 0.45) !important;
+  --background-mod-normal: rgba(51, 26, 38, 0.7) !important;
+  --background-mod-strong: #331a26 !important;
+  --bg-mod-faint: rgba(51, 26, 38, 0.3) !important;
+  --bg-mod-subtle: rgba(51, 26, 38, 0.45) !important;
+  --bg-mod-strong: #331a26 !important;
+  --bg-brand: #c46b78 !important;
   --background-accent: #c46b78 !important;
-  --background-modifier-hover: #331a2699 !important;
-  --background-modifier-active: #331a26 !important;
-  --background-modifier-selected: #331a26 !important;
-  --background-modifier-accent: #4a2735 !important;
-  --channeltextarea-background: #24131b !important;
+  --text-default: #f1dfe3 !important;
   --text-normal: #f1dfe3 !important;
+  --text-strong: #fff4f6 !important;
+  --text-subtle: #b9a0a7 !important;
   --text-muted: #b9a0a7 !important;
-  --text-link: #f3c1c9 !important;
+  --text-low-contrast: #9e8c99 !important;
   --header-primary: #fff4f6 !important;
   --header-secondary: #b9a0a7 !important;
+  --text-link: #f3c1c9 !important;
+  --text-brand: #e7a3ad !important;
+  --text-positive: #8fd6a5 !important;
+  --text-warning: #f0a359 !important;
+  --text-danger: #ec7a98 !important;
+  --channels-default: #b9a0a7 !important;
+  --channel-icon: #9e8c99 !important;
+  --icon-default: #b9a0a7 !important;
+  --icon-muted: #9e8c99 !important;
+  --icon-strong: #fff4f6 !important;
+  --icon-subtle: #b9a0a7 !important;
   --interactive-normal: #b9a0a7 !important;
   --interactive-hover: #f1dfe3 !important;
   --interactive-active: #fff4f6 !important;
   --interactive-muted: #9e8c99 !important;
-  --channels-default: #b9a0a7 !important;
+  --interactive-text-default: #b9a0a7 !important;
+  --interactive-text-hover: #f1dfe3 !important;
+  --interactive-text-active: #fff4f6 !important;
+  --interactive-icon-default: #b9a0a7 !important;
+  --interactive-icon-hover: #f1dfe3 !important;
+  --interactive-icon-active: #fff4f6 !important;
+  --mention-foreground: #f3c1c9 !important;
+  --mention-background: rgba(231, 163, 173, 0.16) !important;
+  --control-brand-foreground: #e7a3ad !important;
+  --control-brand-foreground-new: #e7a3ad !important;
   --brand-experiment: #c46b78 !important;
+  --brand-experiment-560: #c46b78 !important;
   --brand-500: #c46b78 !important;
   --brand-560: #c46b78 !important;
+  --brand-600: #c45478 !important;
+  --brand-360: #e7a3ad !important;
+  --brand-400: #e7a3ad !important;
+  --button-filled-brand-background: #c46b78 !important;
+  --button-filled-brand-background-hover: #c46b78 !important;
+  --button-filled-brand-text: #fff4f6 !important;
+  --button-secondary-background: #331a26 !important;
+  --button-secondary-background-hover: #4a2735 !important;
+  --border-faint: rgba(74, 39, 53, 0.5) !important;
+  --border-subtle: rgba(74, 39, 53, 0.8) !important;
+  --border-normal: #4a2735 !important;
+  --border-strong: #9e8c99 !important;
+  --status-positive: #8fd6a5 !important;
+  --status-positive-background: #8fd6a5 !important;
+  --status-warning: #f0a359 !important;
+  --status-warning-background: #f0a359 !important;
+  --status-danger: #c45478 !important;
+  --status-danger-background: #c45478 !important;
+  --green-360: #8fd6a5 !important;
+  --red-400: #ec7a98 !important;
+  --yellow-300: #f0a359 !important;
   --scrollbar-thin-thumb: #4a2735 !important;
   --scrollbar-auto-thumb: #4a2735 !important;
-  --scrollbar-auto-track: #24131b !important;
-  --status-danger: #c45478 !important;
-  --status-positive: #8fd6a5 !important;
-  --status-warning: #f0a359 !important;
-  --mention-background: #e7a3ad1f !important;
-  --bg-base-primary: #160c12 !important;
-  --bg-base-secondary: #24131b !important;
-  --bg-base-tertiary: #0f080c !important;
-  --bg-surface-overlay: #0f080c !important;
-  --bg-surface-raised: #24131b !important;
-  --bg-mod-subtle: #331a2699 !important;
-  --bg-mod-strong: #331a26 !important;
-  --bg-brand: #c46b78 !important;
-  --text-default: #f1dfe3 !important;
-  --text-subtle: #b9a0a7 !important;
-  --text-strong: #fff4f6 !important;
-  --text-brand: #e7a3ad !important;
-  --border-subtle: #4a2735 !important;
-  --border-faint: #331a26 !important;
-  --chat-background-default: #160c12 !important;
-  --input-background-default: #24131b !important;
-  --control-brand-foreground: #e7a3ad !important;
-  --app-frame-background: #0f080c !important;
+  --scrollbar-auto-track: transparent !important;
+  --scrollbar-auto-scrollbar-color-thumb: #4a2735 !important;
+  --vc-spotify-green: #e7a3ad !important;
 }
-::selection { background: #c46b788c; color: #fff4f6; }
+
+::selection { background: rgba(196, 107, 120, 0.55); color: #fff4f6; }
+
+/* E_DX signature: a rose bar along the top of panels */
+[class*="userPopout"], [class*="userProfileInner"], [class*="outer_"][class*="user-profile"], [class*="focusLock"] [role="dialog"] { border-top: 3px solid #e7a3ad !important; }
+
+/* ---- Spotify player (Vencord / Equicord SpotifyControls): an E_DX card that wraps the player */
+#vc-spotify-player {
+  margin: 6px 8px 4px !important;
+  padding: 10px 10px 8px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(74, 39, 53, 0.9) !important;
+  border-top: 3px solid #e7a3ad !important;
+  background: linear-gradient(135deg, rgba(51, 26, 38, 0.92), rgba(36, 19, 27, 0.92) 55%, rgba(196, 84, 120, 0.35)) !important;
+  box-shadow: 0 6px 20px rgba(15, 8, 12, 0.55) !important;
+  overflow: hidden;
+}
+#vc-spotify-player img, #vc-spotify-album-image { border-radius: 6px !important; box-shadow: 0 0 0 1px rgba(231, 163, 173, 0.35) !important; }
+#vc-spotify-song-title, #vc-spotify-player [class*="song-title"] { color: #fff4f6 !important; font-weight: 600 !important; }
+#vc-spotify-player [class*="artist"], #vc-spotify-player [class*="album"], #vc-spotify-titles a { color: #b9a0a7 !important; }
+#vc-spotify-player [class*="time"] { color: #b9a0a7 !important; font-variant-numeric: tabular-nums; }
+#vc-spotify-player button, .vc-spotify-button { color: #b9a0a7 !important; border-radius: 6px !important; }
+#vc-spotify-player button:hover, .vc-spotify-button:hover { color: #fff4f6 !important; background: rgba(231, 163, 173, 0.16) !important; }
+#vc-spotify-player [class*="button-active"], .vc-spotify-button-active { color: #e7a3ad !important; }
+#vc-spotify-progress-bar [class*="bar"] { background: rgba(74, 39, 53, 0.9) !important; }
+#vc-spotify-progress-bar [class*="barFill"], #vc-spotify-progress-bar [class*="fill"] { background: linear-gradient(90deg, #c46b78, #e7a3ad) !important; }
+#vc-spotify-progress-bar [class*="grabber"] { background: #f3c1c9 !important; border-color: #e7a3ad !important; }
+
+/* BetterDiscord SpotifyControls (DevilBro) */
+[class*="spotify-controls"], .spotify-controls { border-top: 3px solid #e7a3ad !important; border-radius: 10px !important;
+  background: linear-gradient(135deg, rgba(51, 26, 38, 0.92), rgba(36, 19, 27, 0.92)) !important; }
+[class*="spotify-controls"] [class*="bar-fill"], [class*="spotify-controls"] [class*="barFill"] { background: #e7a3ad !important; }
+
+/* the account panel under it matches */
+section[class*="panels_"] { background: rgba(15, 8, 12, 0.85) !important; border-top: 1px solid rgba(74, 39, 53, 0.8) !important; }
