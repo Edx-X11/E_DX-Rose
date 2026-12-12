@@ -190,7 +190,7 @@ Every file is in [`ports/`](ports). Download the repo as a [zip](https://github.
 | Port | Install |
 |---|---|
 | [Discord (Vencord, BetterDiscord, Equicord)](ports/apps/discord) | Copy `EDX-Rose.theme.css` into your client mod's themes folder and turn it on. Covers the old, 2024 and 2025 (visual refresh) colour names, on the Dark, Darker and Midnight themes, with a rose-glow background. The Spotify player (Vencord/Equicord **SpotifyControls**, or BetterDiscord SpotifyControls) becomes an E_DX card with a rose progress bar. To use your own picture, set `--edx-bg` at the top of the file to `url("...") center / cover fixed`. |
-| [Firefox](ports/apps/firefox) | `about:debugging` → This Firefox → Load Temporary Add-on → `manifest.json`. To keep it, zip the folder and sign it on addons.mozilla.org. |
+| [Firefox](ports/apps/firefox) | Releases include `EDX-Rose-<version>-firefox.xpi`, signed by Mozilla when the repository has its add-ons key: open it in Firefox and click Add, and it stays installed. To try it without that: `about:debugging` → This Firefox → Load Temporary Add-on → `manifest.json`. |
 | [Chrome, Edge, Brave, Vivaldi](ports/apps/chromium) | `chrome://extensions` → Developer mode → Load unpacked → pick the `chromium` folder. |
 | [Spotify (Spicetify)](ports/apps/spicetify) | Copy the `EDXRose` folder to `spicetify config-dir`/Themes, then `spicetify config current_theme EDXRose color_scheme EDXRose && spicetify apply`. |
 | [Obsidian](ports/apps/obsidian) | Copy the `EDX Rose` folder to `<vault>/.obsidian/themes/`, then Settings → Appearance → Themes → E_DX Rose (dark mode). |

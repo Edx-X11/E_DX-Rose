@@ -55,8 +55,26 @@ jobs:
           node build/package.js "$VERSION"
           (cd ports/editors/vscode && npx --yes @vscode/vsce@3 package --allow-missing-repository --skip-license -o "../../../dist/files/EDX-Rose-$VERSION.vsix")
           (cd dist/npm && npm pack --pack-destination ../files)
-          (cd dist/files && sha256sum * > SHA256SUMS)
           ls -l dist/files
+      # Firefox only keeps add-ons Mozilla has signed. With an addons.mozilla.org API key in the repository's
+      # secrets (AMO_API_KEY and AMO_API_SECRET), the release gets a signed .xpi of the Firefox theme that
+      # installs for good in one click. Without them, this step does nothing.
+      - name: Sign the Firefox theme
+        env:
+          AMO_API_KEY: ${{ secrets.AMO_API_KEY }}
+          AMO_API_SECRET: ${{ secrets.AMO_API_SECRET }}
+        run: |
+          if [ -z "$AMO_API_KEY" ] || [ -z "$AMO_API_SECRET" ]; then
+            echo "No AMO_API_KEY / AMO_API_SECRET secrets, so no signed Firefox theme this time."; exit 0
+          fi
+          if npx --yes web-ext@8 sign --source-dir ports/apps/firefox --artifacts-dir signed --channel unlisted \
+               --api-key "$AMO_API_KEY" --api-secret "$AMO_API_SECRET" --approval-timeout 900000; then
+            mv signed/*.xpi "dist/files/EDX-Rose-$VERSION-firefox.xpi"
+          else
+            echo "::warning::Mozilla didn't sign the Firefox theme this time; the release still has it in the apps zip."
+          fi
+      - name: Checksums
+        run: (cd dist/files && sha256sum * > SHA256SUMS && cat SHA256SUMS)
       - name: Publish the package (GitHub Packages)
         env:
           NODE_AUTH_TOKEN: ${{ github.token }}
@@ -79,6 +97,7 @@ jobs:
           | \`EDX-Rose.ase\` · \`EDX-Rose.gpl\` | Swatches for Adobe / Affinity · GIMP, Inkscape, Krita |
           | \`edx-rose.css\` · \`edx-rose.json\` · \`edx-rose.tokens.json\` | CSS variables · every colour as data · design tokens (Figma, Penpot) |
           | \`edx-rose-windows-terminal.json\` · \`EDXRose.colors\` · \`EDX_Rose.icls\` · \`EDX-Rose.itermcolors\` | Windows Terminal · KDE Plasma · JetBrains · iTerm2 |
+          | \`EDX-Rose-$VERSION-firefox.xpi\` | Firefox theme, signed by Mozilla: open it in Firefox and click Add (when this release has one) |
           | \`edx-x11-edx-rose-$VERSION.tgz\` | The npm package as a file |
           | \`SHA256SUMS\` | Checksums |
 
