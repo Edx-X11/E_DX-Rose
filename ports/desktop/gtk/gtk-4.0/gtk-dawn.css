@@ -1,19 +1,19 @@
 /* E_DX Rose Dawn 1.0.6: GTK 4 / libadwaita colours
 /* https://github.com/Edx-X11/E_DX-Rose (MIT). Made by build/build.js from palette.json. */
 /* Copy to ~/.config/gtk-4.0/gtk.css and use the light style (default). */
-@define-color accent_color #a24a5f;
+@define-color accent_color #9e475c;
 @define-color accent_bg_color #933f53;
 @define-color accent_fg_color #ffffff;
-@define-color destructive_color #b8384f;
+@define-color destructive_color #ae3249;
 @define-color destructive_bg_color #b0365e;
 @define-color destructive_fg_color #ffffff;
-@define-color success_color #28744a;
-@define-color success_bg_color #87ae97;
+@define-color success_color #26704a;
+@define-color success_bg_color #86ab97;
 @define-color success_fg_color #22121a;
-@define-color warning_color #9a5a0f;
-@define-color warning_bg_color #c69f77;
+@define-color warning_color #8d520d;
+@define-color warning_bg_color #bf9b75;
 @define-color warning_fg_color #22121a;
-@define-color error_color #b8384f;
+@define-color error_color #ae3249;
 @define-color error_bg_color #b0365e;
 @define-color error_fg_color #ffffff;
 @define-color window_bg_color #fbf4f5;

@@ -4,14 +4,14 @@
 [delta "edx-rose-dawn"]
     light = true
     syntax-theme = EDX Rose Dawn
-    file-style = "#a24a5f" bold
+    file-style = "#9e475c" bold
     hunk-header-style = file line-number syntax
     hunk-header-decoration-style = "#dcc0c7" box
     line-numbers = true
-    line-numbers-minus-style = "#b8384f"
-    line-numbers-plus-style = "#28744a"
-    line-numbers-zero-style = "#8a7180"
-    minus-style = syntax "#eeced4"
-    minus-emph-style = syntax "#e0a9b3"
-    plus-style = syntax "#d5ddd6"
-    plus-emph-style = syntax "#abc3b4"
+    line-numbers-minus-style = "#ae3249"
+    line-numbers-plus-style = "#26704a"
+    line-numbers-zero-style = "#725a68"
+    minus-style = syntax "#eccdd3"
+    minus-emph-style = syntax "#dca6b0"
+    plus-style = syntax "#d5dcd6"
+    plus-emph-style = syntax "#aac2b4"

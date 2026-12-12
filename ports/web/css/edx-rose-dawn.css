@@ -6,20 +6,20 @@
   --edx-night2: #f5e9ec; /* Panel: Panels, cards, sidebars, inactive tabs */
   --edx-night3: #ecd9de; /* Raised: Buttons, hover, selection, active line */
   --edx-night4: #dcc0c7; /* Border: Borders, dividers, scrollbars, inactive controls */
-  --edx-petal0: #8a7180; /* Fog: Comments, placeholders, disabled text */
-  --edx-petal1: #6a5160; /* Dim: Secondary text, captions, line numbers */
+  --edx-petal0: #725a68; /* Fog: Comments, placeholders, disabled text */
+  --edx-petal1: #5c4452; /* Dim: Secondary text, captions, line numbers */
   --edx-petal2: #3a2430; /* Ink: Main text */
   --edx-petal3: #22121a; /* Bright: Selected and emphasised text */
   --edx-bloom0: #933f53; /* Deep Rose: Primary buttons, active toggles, focus fill */
-  --edx-bloom1: #a24a5f; /* Rose: Headings, accent bars, cursor, keywords */
+  --edx-bloom1: #9e475c; /* Rose: Headings, accent bars, cursor, keywords */
   --edx-bloom2: #8a3449; /* Blush: Links, highlights */
   --edx-storm: #b0365e; /* Storm: Danger buttons and fills (crashes, delete) */
-  --edx-red: #b8384f; /* Thunder: Errors, deletions */
-  --edx-amber: #9a5a0f; /* Sunset: Warnings, numbers, modified */
-  --edx-green: #28744a; /* Clear: Success, strings, additions */
+  --edx-red: #ae3249; /* Thunder: Errors, deletions */
+  --edx-amber: #8d520d; /* Sunset: Warnings, numbers, modified */
+  --edx-green: #26704a; /* Clear: Success, strings, additions */
   --edx-cyan: #24706e; /* Mist: Types, info */
   --edx-blue: #3461ad; /* Rain: Functions, information */
-  --edx-sky: #3767b3; /* Sky: Bright blue, properties */
+  --edx-sky: #2f5fae; /* Sky: Bright blue, properties */
   --edx-lilac: #7350b8; /* Lilac: Constants, panel messages */
   --edx-dusk: #6b47a6; /* Dusk: Night-time accent, decorators */
   --edx-snow: #556070; /* Snow: Cool white, operators */

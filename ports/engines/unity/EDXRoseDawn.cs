@@ -17,9 +17,9 @@ public static class EDXRoseDawn
     /// <summary>Border: Borders, dividers, scrollbars, inactive controls</summary>
     public static readonly Color Night4 = new Color(0.8627f, 0.7529f, 0.7804f, 1f);
     /// <summary>Fog: Comments, placeholders, disabled text</summary>
-    public static readonly Color Petal0 = new Color(0.5412f, 0.4431f, 0.5020f, 1f);
+    public static readonly Color Petal0 = new Color(0.4471f, 0.3529f, 0.4078f, 1f);
     /// <summary>Dim: Secondary text, captions, line numbers</summary>
-    public static readonly Color Petal1 = new Color(0.4157f, 0.3176f, 0.3765f, 1f);
+    public static readonly Color Petal1 = new Color(0.3608f, 0.2667f, 0.3216f, 1f);
     /// <summary>Ink: Main text</summary>
     public static readonly Color Petal2 = new Color(0.2275f, 0.1412f, 0.1882f, 1f);
     /// <summary>Bright: Selected and emphasised text</summary>
@@ -27,23 +27,23 @@ public static class EDXRoseDawn
     /// <summary>Deep Rose: Primary buttons, active toggles, focus fill</summary>
     public static readonly Color Bloom0 = new Color(0.5765f, 0.2471f, 0.3255f, 1f);
     /// <summary>Rose: Headings, accent bars, cursor, keywords</summary>
-    public static readonly Color Bloom1 = new Color(0.6353f, 0.2902f, 0.3725f, 1f);
+    public static readonly Color Bloom1 = new Color(0.6196f, 0.2784f, 0.3608f, 1f);
     /// <summary>Blush: Links, highlights</summary>
     public static readonly Color Bloom2 = new Color(0.5412f, 0.2039f, 0.2863f, 1f);
     /// <summary>Storm: Danger buttons and fills (crashes, delete)</summary>
     public static readonly Color Storm = new Color(0.6902f, 0.2118f, 0.3686f, 1f);
     /// <summary>Thunder: Errors, deletions</summary>
-    public static readonly Color Red = new Color(0.7216f, 0.2196f, 0.3098f, 1f);
+    public static readonly Color Red = new Color(0.6824f, 0.1961f, 0.2863f, 1f);
     /// <summary>Sunset: Warnings, numbers, modified</summary>
-    public static readonly Color Amber = new Color(0.6039f, 0.3529f, 0.0588f, 1f);
+    public static readonly Color Amber = new Color(0.5529f, 0.3216f, 0.0510f, 1f);
     /// <summary>Clear: Success, strings, additions</summary>
-    public static readonly Color Green = new Color(0.1569f, 0.4549f, 0.2902f, 1f);
+    public static readonly Color Green = new Color(0.1490f, 0.4392f, 0.2902f, 1f);
     /// <summary>Mist: Types, info</summary>
     public static readonly Color Cyan = new Color(0.1412f, 0.4392f, 0.4314f, 1f);
     /// <summary>Rain: Functions, information</summary>
     public static readonly Color Blue = new Color(0.2039f, 0.3804f, 0.6784f, 1f);
     /// <summary>Sky: Bright blue, properties</summary>
-    public static readonly Color Sky = new Color(0.2157f, 0.4039f, 0.7020f, 1f);
+    public static readonly Color Sky = new Color(0.1843f, 0.3725f, 0.6824f, 1f);
     /// <summary>Lilac: Constants, panel messages</summary>
     public static readonly Color Lilac = new Color(0.4510f, 0.3137f, 0.7216f, 1f);
     /// <summary>Dusk: Night-time accent, decorators</summary>

@@ -16,9 +16,9 @@ object EdxRoseDawn {
     /** Border: Borders, dividers, scrollbars, inactive controls */
     val night4 = Color(0xFFDCC0C7)
     /** Fog: Comments, placeholders, disabled text */
-    val petal0 = Color(0xFF8A7180)
+    val petal0 = Color(0xFF725A68)
     /** Dim: Secondary text, captions, line numbers */
-    val petal1 = Color(0xFF6A5160)
+    val petal1 = Color(0xFF5C4452)
     /** Ink: Main text */
     val petal2 = Color(0xFF3A2430)
     /** Bright: Selected and emphasised text */
@@ -26,23 +26,23 @@ object EdxRoseDawn {
     /** Deep Rose: Primary buttons, active toggles, focus fill */
     val bloom0 = Color(0xFF933F53)
     /** Rose: Headings, accent bars, cursor, keywords */
-    val bloom1 = Color(0xFFA24A5F)
+    val bloom1 = Color(0xFF9E475C)
     /** Blush: Links, highlights */
     val bloom2 = Color(0xFF8A3449)
     /** Storm: Danger buttons and fills (crashes, delete) */
     val storm = Color(0xFFB0365E)
     /** Thunder: Errors, deletions */
-    val red = Color(0xFFB8384F)
+    val red = Color(0xFFAE3249)
     /** Sunset: Warnings, numbers, modified */
-    val amber = Color(0xFF9A5A0F)
+    val amber = Color(0xFF8D520D)
     /** Clear: Success, strings, additions */
-    val green = Color(0xFF28744A)
+    val green = Color(0xFF26704A)
     /** Mist: Types, info */
     val cyan = Color(0xFF24706E)
     /** Rain: Functions, information */
     val blue = Color(0xFF3461AD)
     /** Sky: Bright blue, properties */
-    val sky = Color(0xFF3767B3)
+    val sky = Color(0xFF2F5FAE)
     /** Lilac: Constants, panel messages */
     val lilac = Color(0xFF7350B8)
     /** Dusk: Night-time accent, decorators */

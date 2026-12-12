@@ -3,9 +3,9 @@
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "display": {
     "color": {
-      "keys": "38;2;162;74;95",
+      "keys": "38;2;158;71;92",
       "title": "38;2;138;52;73",
-      "separator": "38;2;138;113;128"
+      "separator": "38;2;114;90;104"
     },
     "separator": "  "
   },
