@@ -26,6 +26,8 @@ jobs:
         run: node build/build.js --check
       - name: Every port parses and the palette is readable
         run: python3 tests/validate.py
+      - name: Mozilla's add-on checks on the Firefox theme
+        run: npx --yes web-ext@8 lint --source-dir ports/apps/firefox --self-hosted=false
       - name: Package the VS Code theme
         run: cd ports/editors/vscode && npx --yes @vscode/vsce@3 package --allow-missing-repository --skip-license -o ../../../edx-rose.vsix
       - uses: actions/upload-artifact@v4

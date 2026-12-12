@@ -1,5 +1,5 @@
 #!/bin/sh
-# E_DX Rose 1.0.0: adds an "E_DX Rose" profile to GNOME Terminal
+# E_DX Rose 1.0.1: adds an "E_DX Rose" profile to GNOME Terminal
 # https://github.com/Edx-X11/E_DX-Rose (MIT). Made by build/build.js from palette.json.
 set -e
 ID=$(uuidgen 2>/dev/null || cat /proc/sys/kernel/random/uuid)

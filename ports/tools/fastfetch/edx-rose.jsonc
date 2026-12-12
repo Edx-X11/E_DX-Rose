@@ -1,4 +1,4 @@
-// E_DX Rose 1.0.0 for fastfetch: fastfetch -c edx-rose.jsonc
+// E_DX Rose 1.0.1 for fastfetch: fastfetch -c edx-rose.jsonc
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "display": {

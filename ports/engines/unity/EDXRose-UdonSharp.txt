@@ -1,4 +1,4 @@
-// E_DX Rose 1.0.0: paste into an UdonSharpBehaviour as serialized fields
+// E_DX Rose 1.0.1: paste into an UdonSharpBehaviour as serialized fields
 [SerializeField] private Color night0 = new Color(0.0588f, 0.0314f, 0.0471f, 1f);
 [SerializeField] private Color night1 = new Color(0.0863f, 0.0471f, 0.0706f, 1f);
 [SerializeField] private Color night2 = new Color(0.1412f, 0.0745f, 0.1059f, 1f);
