@@ -74,9 +74,11 @@ function discord() {
 
 function browsers() {
   const ff = { manifest_version: 2, name: P.name, version: P.version, description: P.description,
-    browser_specific_settings: { gecko: { id: 'edx-rose@edx-x11.github.io', strict_min_version: '91.0',
+    browser_specific_settings: { gecko: { id: 'edx-rose@edx-x11.github.io', strict_min_version: '140.0',
       // a theme sends nothing anywhere; Mozilla asks every new add-on to say so
-      data_collection_permissions: { required: ['none'] } } },
+      data_collection_permissions: { required: ['none'] } },
+      // Firefox for Android added data_collection_permissions in 142 (desktop in 140)
+      gecko_android: { strict_min_version: '142.0' } },
     theme: { colors: { frame: c.frame, frame_inactive: c.frame, tab_background_text: c.text, tab_selected: c.background, tab_text: c.textBright, tab_line: c.accent,
       tab_loading: c.accent, toolbar: c.background, toolbar_text: c.text, toolbar_field: c.surface, toolbar_field_text: c.text, toolbar_field_border: c.border,
       toolbar_field_focus: c.surface, toolbar_field_border_focus: c.accent, toolbar_field_highlight: c.accentStrong, toolbar_field_highlight_text: c.textBright,

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "E_DX Rose",
-  "version": "1.0.1",
+  "version": "1.0.6",
   "description": "A warm, dark rose palette: deep rose-black backgrounds, soft blush text and weather-coloured signals. Made for the EDX Live Weather apps and E_DX SCREEN TERMINAL PLUS.",
   "theme": {
     "colors": {

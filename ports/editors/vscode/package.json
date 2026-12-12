@@ -2,7 +2,7 @@
   "name": "edx-rose",
   "displayName": "E_DX Rose",
   "description": "A warm, dark rose palette: deep rose-black backgrounds, soft blush text and weather-coloured signals. Made for the EDX Live Weather apps and E_DX SCREEN TERMINAL PLUS.",
-  "version": "1.0.1",
+  "version": "1.0.6",
   "publisher": "Edx-X11",
   "license": "MIT",
   "repository": {

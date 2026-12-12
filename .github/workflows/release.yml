@@ -56,24 +56,26 @@ jobs:
           (cd ports/editors/vscode && npx --yes @vscode/vsce@3 package --allow-missing-repository --skip-license -o "../../../dist/files/EDX-Rose-$VERSION.vsix")
           (cd dist/npm && npm pack --pack-destination ../files)
           ls -l dist/files
-      # Firefox only keeps add-ons Mozilla has signed. With an addons.mozilla.org API key in the repository's
-      # secrets (AMO_API_KEY and AMO_API_SECRET), the release gets a signed .xpi of the Firefox theme that
-      # installs for good in one click. Without them, this step does nothing.
-      - name: Sign the Firefox theme
+      # The Firefox theme is listed on addons.mozilla.org: https://addons.mozilla.org/firefox/addon/edx-rose/
+      # With the AMO_API_KEY and AMO_API_SECRET secrets, each release sends the new version there for review.
+      # Mozilla publishes it once approved and Firefox updates everyone automatically; nothing is attached here.
+      # Without the secrets, this step does nothing.
+      - name: Send the Firefox theme to addons.mozilla.org
         env:
           AMO_API_KEY: ${{ secrets.AMO_API_KEY }}
           AMO_API_SECRET: ${{ secrets.AMO_API_SECRET }}
         run: |
           if [ -z "$AMO_API_KEY" ] || [ -z "$AMO_API_SECRET" ]; then
-            echo "No AMO_API_KEY / AMO_API_SECRET secrets, so no signed Firefox theme this time."; exit 0
+            echo "No AMO_API_KEY / AMO_API_SECRET secrets, so the Firefox theme isn't sent to the store this time."; exit 0
           fi
           # copying the key from Mozilla's page can bring spaces or a line break with it
           AMO_API_KEY=$(printf '%s' "$AMO_API_KEY" | tr -d '[:space:]'); AMO_API_SECRET=$(printf '%s' "$AMO_API_SECRET" | tr -d '[:space:]')
-          if npx --yes web-ext@8 sign --source-dir ports/apps/firefox --artifacts-dir signed --channel unlisted \
-               --api-key "$AMO_API_KEY" --api-secret "$AMO_API_SECRET" --approval-timeout 900000; then
-            mv signed/*.xpi "dist/files/EDX-Rose-$VERSION-firefox.xpi"
+          # --approval-timeout 0: submit and don't wait, since review can take a while
+          if npx --yes web-ext@8 sign --source-dir ports/apps/firefox --artifacts-dir signed --channel listed \
+               --api-key "$AMO_API_KEY" --api-secret "$AMO_API_SECRET" --approval-timeout 0; then
+            echo "Firefox theme $VERSION sent to addons.mozilla.org for review."
           else
-            echo "::warning::Mozilla didn't sign the Firefox theme this time; the release still has it in the apps zip."
+            echo "::warning::addons.mozilla.org didn't accept Firefox theme $VERSION; upload it by hand from the apps zip."
           fi
       - name: Checksums
         run: (cd dist/files && sha256sum * > SHA256SUMS && cat SHA256SUMS)
