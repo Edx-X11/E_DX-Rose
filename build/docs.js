@@ -4,6 +4,21 @@ const L = require('./lib');
 const { P, c } = L;
 const CATALOG = require('./catalog');
 
+// What search engines and link previews read: the site's address, a picture, and a schema.org description
+const SITE = 'https://edx-x11.github.io/E_DX-Rose/';
+function seoHead() {
+  const ld = { '@context': 'https://schema.org', '@type': 'CreativeWork', name: P.name, alternateName: ['EDX Rose', 'E_DX Rose theme', 'edx-rose'],
+    description: P.description + ' Ports for terminals, editors, desktops, design tools, the web and apps including Discord and Firefox.',
+    url: SITE, image: SITE + 'swatches.svg', genre: 'Colour theme', license: 'https://opensource.org/licenses/MIT', version: P.version,
+    isAccessibleForFree: true, keywords: 'colour theme, color scheme, dark theme, rose, pink, terminal theme, VS Code theme, Discord theme, Firefox theme',
+    author: { '@type': 'Person', name: 'Maddie/Matta', alternateName: 'E_DX', url: 'https://maddie.etworks.xyz/' },
+    sameAs: ['https://github.com/Edx-X11/E_DX-Rose'] };
+  return '<link rel="canonical" href="' + SITE + '">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="' + esc(P.name) + '">\n' +
+    '<meta property="og:title" content="' + esc(P.name) + ': a dark rose colour theme for every app">\n<meta property="og:description" content="' + esc(P.description) + '">\n' +
+    '<meta property="og:url" content="' + SITE + '">\n<meta property="og:image" content="' + SITE + 'swatches.svg">\n<meta name="author" content="Maddie/Matta (E_DX)">\n' +
+    '<script type="application/ld+json">' + JSON.stringify(ld).split('</').join('<\\/') + '</script>\n';
+}
+
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function md2html(s) { return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>'); }
 const REPO = 'https://github.com/Edx-X11/E_DX-Rose';
@@ -91,7 +106,7 @@ function site() {
     sp(A.green, 'edx@arch') + sp(c.textFaint, ':') + sp(A.blue, '~/Projects') + sp(c.textFaint, ' $ ') + 'npm test\n' + sp(A.yellow, '⚠ 1 warning') + '  ' + sp(A.cyan, '59 files') + '  ' + sp(A.brightGreen, '✓ all passed') + sp(c.cursor, ' █');
   const ui = '<div class="ui"><div class="card"><h4>Glasgow</h4><div style="color:var(--petal1)">Light rain, 7°C</div><div style="margin-top:8px"><span class="pill" style="background:var(--night3);color:var(--sky)">Rain 80%</span><span class="pill" style="background:var(--night3);color:var(--amber)">Wind 24 mph</span></div></div>' +
     '<div class="card" style="border-top-color:var(--green)"><h4>Server running</h4><div style="color:var(--petal1)">2 players online · 20 TPS</div></div><a class="btn" href="#ports">Primary button</a> <a class="btn alt" href="#ports">Secondary</a></div>';
-  let h = '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + P.name + ': one rose palette for every app</title>\n<meta name="description" content="' + esc(P.description) + '">\n<meta name="theme-color" content="' + c.background + '">\n<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22%3E%3Ccircle cx=%225%22 cy=%225%22 r=%225%22 fill=%22%23e7a3ad%22/%3E%3C/svg%3E">\n<style>' + css + '</style>\n</head>\n<body>\n' +
+  let h = '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + P.name + ': a dark rose colour theme for terminals, editors, Discord and more</title>\n<meta name="description" content="' + esc(P.description) + '">\n<meta name="theme-color" content="' + c.background + '">\n' + seoHead() + '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22%3E%3Ccircle cx=%225%22 cy=%225%22 r=%225%22 fill=%22%23e7a3ad%22/%3E%3C/svg%3E">\n<style>' + css + '</style>\n</head>\n<body>\n' +
     '<header><h1>' + P.name + '</h1><p>' + esc(P.description) + ' Click any colour to copy it.</p><div class="links"><a class="btn" href="#ports">Get a port</a><a class="btn alt" href="' + REPO + '">GitHub</a><a class="btn alt" href="' + REPO + '/archive/refs/heads/main.zip">Download everything</a><a class="btn alt" href="edx-rose.css">edx-rose.css</a></div></header>\n<main>\n';
   P.groups.forEach(function (g) { h += '<h2>' + esc(g.name) + '</h2><p>' + esc(g.about) + '</p><div class="grid">' + g.colors.map(function (x) { return card(x); }).join('') + '</div>\n'; });
   h += '<h2>Terminal colours</h2><p>The ANSI 16 that every terminal port uses. Top row normal, bottom row bright.</p><div class="ansi">' +

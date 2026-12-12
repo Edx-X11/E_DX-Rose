@@ -53,6 +53,7 @@ jobs:
           cp site/index.html _site/
           cp ports/web/css/edx-rose.css ports/design/swatches.svg ports/web/json/edx-rose.json _site/
           touch _site/.nojekyll
+          printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://edx-x11.github.io/E_DX-Rose/</loc></url>\n</urlset>\n' > _site/sitemap.xml
       - uses: actions/configure-pages@v5
         with:
           enablement: true
