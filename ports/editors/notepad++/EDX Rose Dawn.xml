@@ -21,11 +21,11 @@
         <WidgetStyle name="Global override" styleID="0" fgColor="3A2430" bgColor="FBF4F5" fontStyle="0" />
         <WidgetStyle name="Current line background colour" styleID="0" fgColor="3A2430" bgColor="F5E9EC" fontStyle="0" />
         <WidgetStyle name="Selected text colour" styleID="0" fgColor="22121A" bgColor="C2909C" fontStyle="0" />
-        <WidgetStyle name="Caret colour" styleID="2069" fgColor="A24A5F" bgColor="FBF4F5" fontStyle="0" />
-        <WidgetStyle name="Line number margin" styleID="33" fgColor="8A7180" bgColor="FBF4F5" fontStyle="0" />
-        <WidgetStyle name="Fold margin" styleID="0" fgColor="8A7180" bgColor="FBF4F5" fontStyle="0" />
+        <WidgetStyle name="Caret colour" styleID="2069" fgColor="9E475C" bgColor="FBF4F5" fontStyle="0" />
+        <WidgetStyle name="Line number margin" styleID="33" fgColor="725A68" bgColor="FBF4F5" fontStyle="0" />
+        <WidgetStyle name="Fold margin" styleID="0" fgColor="725A68" bgColor="FBF4F5" fontStyle="0" />
         <WidgetStyle name="Brace highlight style" styleID="34" fgColor="8A3449" bgColor="ECD9DE" fontStyle="0" />
-        <WidgetStyle name="Find Mark Style" styleID="31" fgColor="FBF4F5" bgColor="9A5A0F" fontStyle="0" />
+        <WidgetStyle name="Find Mark Style" styleID="31" fgColor="FBF4F5" bgColor="8D520D" fontStyle="0" />
         <WidgetStyle name="Indent guideline style" styleID="37" fgColor="ECD9DE" bgColor="FBF4F5" fontStyle="0" />
         <WidgetStyle name="Edge colour" styleID="0" fgColor="ECD9DE" bgColor="FBF4F5" fontStyle="0" />
     </GlobalStyles>

@@ -14,9 +14,9 @@ public enum EDXRoseDawn {
     /// Border: Borders, dividers, scrollbars, inactive controls
     public static let night4 = Color(red: 0.8627, green: 0.7529, blue: 0.7804)
     /// Fog: Comments, placeholders, disabled text
-    public static let petal0 = Color(red: 0.5412, green: 0.4431, blue: 0.5020)
+    public static let petal0 = Color(red: 0.4471, green: 0.3529, blue: 0.4078)
     /// Dim: Secondary text, captions, line numbers
-    public static let petal1 = Color(red: 0.4157, green: 0.3176, blue: 0.3765)
+    public static let petal1 = Color(red: 0.3608, green: 0.2667, blue: 0.3216)
     /// Ink: Main text
     public static let petal2 = Color(red: 0.2275, green: 0.1412, blue: 0.1882)
     /// Bright: Selected and emphasised text
@@ -24,23 +24,23 @@ public enum EDXRoseDawn {
     /// Deep Rose: Primary buttons, active toggles, focus fill
     public static let bloom0 = Color(red: 0.5765, green: 0.2471, blue: 0.3255)
     /// Rose: Headings, accent bars, cursor, keywords
-    public static let bloom1 = Color(red: 0.6353, green: 0.2902, blue: 0.3725)
+    public static let bloom1 = Color(red: 0.6196, green: 0.2784, blue: 0.3608)
     /// Blush: Links, highlights
     public static let bloom2 = Color(red: 0.5412, green: 0.2039, blue: 0.2863)
     /// Storm: Danger buttons and fills (crashes, delete)
     public static let storm = Color(red: 0.6902, green: 0.2118, blue: 0.3686)
     /// Thunder: Errors, deletions
-    public static let red = Color(red: 0.7216, green: 0.2196, blue: 0.3098)
+    public static let red = Color(red: 0.6824, green: 0.1961, blue: 0.2863)
     /// Sunset: Warnings, numbers, modified
-    public static let amber = Color(red: 0.6039, green: 0.3529, blue: 0.0588)
+    public static let amber = Color(red: 0.5529, green: 0.3216, blue: 0.0510)
     /// Clear: Success, strings, additions
-    public static let green = Color(red: 0.1569, green: 0.4549, blue: 0.2902)
+    public static let green = Color(red: 0.1490, green: 0.4392, blue: 0.2902)
     /// Mist: Types, info
     public static let cyan = Color(red: 0.1412, green: 0.4392, blue: 0.4314)
     /// Rain: Functions, information
     public static let blue = Color(red: 0.2039, green: 0.3804, blue: 0.6784)
     /// Sky: Bright blue, properties
-    public static let sky = Color(red: 0.2157, green: 0.4039, blue: 0.7020)
+    public static let sky = Color(red: 0.1843, green: 0.3725, blue: 0.6824)
     /// Lilac: Constants, panel messages
     public static let lilac = Color(red: 0.4510, green: 0.3137, blue: 0.7216)
     /// Dusk: Night-time accent, decorators

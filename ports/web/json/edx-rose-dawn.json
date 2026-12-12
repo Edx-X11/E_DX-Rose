@@ -58,22 +58,22 @@
       "use": "Borders, dividers, scrollbars, inactive controls"
     },
     "petal0": {
-      "hex": "#8a7180",
+      "hex": "#725a68",
       "rgb": [
-        138,
-        113,
-        128
+        114,
+        90,
+        104
       ],
       "name": "Fog",
       "group": "Petal",
       "use": "Comments, placeholders, disabled text"
     },
     "petal1": {
-      "hex": "#6a5160",
+      "hex": "#5c4452",
       "rgb": [
-        106,
-        81,
-        96
+        92,
+        68,
+        82
       ],
       "name": "Dim",
       "group": "Petal",
@@ -113,11 +113,11 @@
       "use": "Primary buttons, active toggles, focus fill"
     },
     "bloom1": {
-      "hex": "#a24a5f",
+      "hex": "#9e475c",
       "rgb": [
-        162,
-        74,
-        95
+        158,
+        71,
+        92
       ],
       "name": "Rose",
       "group": "Bloom",
@@ -146,32 +146,32 @@
       "use": "Danger buttons and fills (crashes, delete)"
     },
     "red": {
-      "hex": "#b8384f",
+      "hex": "#ae3249",
       "rgb": [
-        184,
-        56,
-        79
+        174,
+        50,
+        73
       ],
       "name": "Thunder",
       "group": "Weather",
       "use": "Errors, deletions"
     },
     "amber": {
-      "hex": "#9a5a0f",
+      "hex": "#8d520d",
       "rgb": [
-        154,
-        90,
-        15
+        141,
+        82,
+        13
       ],
       "name": "Sunset",
       "group": "Weather",
       "use": "Warnings, numbers, modified"
     },
     "green": {
-      "hex": "#28744a",
+      "hex": "#26704a",
       "rgb": [
-        40,
-        116,
+        38,
+        112,
         74
       ],
       "name": "Clear",
@@ -201,11 +201,11 @@
       "use": "Functions, information"
     },
     "sky": {
-      "hex": "#3767b3",
+      "hex": "#2f5fae",
       "rgb": [
-        55,
-        103,
-        179
+        47,
+        95,
+        174
       ],
       "name": "Sky",
       "group": "Weather",
@@ -272,11 +272,11 @@
     },
     "textMuted": {
       "color": "petal1",
-      "hex": "#6a5160"
+      "hex": "#5c4452"
     },
     "textFaint": {
       "color": "petal0",
-      "hex": "#8a7180"
+      "hex": "#725a68"
     },
     "textBright": {
       "color": "petal3",
@@ -284,7 +284,7 @@
     },
     "accent": {
       "color": "bloom1",
-      "hex": "#a24a5f"
+      "hex": "#9e475c"
     },
     "accentStrong": {
       "color": "bloom0",
@@ -296,7 +296,7 @@
     },
     "error": {
       "color": "red",
-      "hex": "#b8384f"
+      "hex": "#ae3249"
     },
     "danger": {
       "color": "storm",
@@ -304,11 +304,11 @@
     },
     "warning": {
       "color": "amber",
-      "hex": "#9a5a0f"
+      "hex": "#8d520d"
     },
     "success": {
       "color": "green",
-      "hex": "#28744a"
+      "hex": "#26704a"
     },
     "info": {
       "color": "blue",
@@ -316,7 +316,7 @@
     },
     "cursor": {
       "color": "bloom1",
-      "hex": "#a24a5f"
+      "hex": "#9e475c"
     },
     "selection": {
       "color": "night3",
@@ -329,14 +329,14 @@
   },
   "ansi": {
     "black": "#3a2430",
-    "red": "#b8384f",
-    "green": "#28744a",
-    "yellow": "#9a5a0f",
+    "red": "#ae3249",
+    "green": "#26704a",
+    "yellow": "#8d520d",
     "blue": "#3461ad",
-    "magenta": "#a24a5f",
+    "magenta": "#9e475c",
     "cyan": "#24706e",
     "white": "#dcc0c7",
-    "brightBlack": "#6a5160",
+    "brightBlack": "#5c4452",
     "brightRed": "#c8485f",
     "brightGreen": "#358a59",
     "brightYellow": "#ad6a1c",

@@ -44,7 +44,8 @@ for vid, v in [(None, None)] + list(VARIANTS.items()):
     R = {r: cols[t] for r, t in palette['roles'].items()}
     # Text must be readable (WCAG AA 4.5:1) on every background it is used on
     for text in ('text', 'textMuted', 'textBright', 'accent', 'link', 'error', 'warning', 'success', 'info'):
-        for bg in ('background', 'surface'):
+        # websites often put their page on the frame colour, so text is checked there too
+        for bg in ('background', 'surface', 'frame'):
             ratio = contrast(R[text], R[bg])
             if ratio < 4.5: bad(where, f'{text} on {bg} is {ratio:.2f}:1, needs 4.5')
     if contrast(R['textFaint'], R['background']) < 3: bad(where, 'textFaint on background is under 3:1')

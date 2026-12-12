@@ -33,12 +33,12 @@
       "$description": "Text, from quiet comments to the brightest highlight.",
       "petal0": {
         "$type": "color",
-        "$value": "#8a7180",
+        "$value": "#725a68",
         "$description": "Fog: Comments, placeholders, disabled text"
       },
       "petal1": {
         "$type": "color",
-        "$value": "#6a5160",
+        "$value": "#5c4452",
         "$description": "Dim: Secondary text, captions, line numbers"
       },
       "petal2": {
@@ -61,7 +61,7 @@
       },
       "bloom1": {
         "$type": "color",
-        "$value": "#a24a5f",
+        "$value": "#9e475c",
         "$description": "Rose: Headings, accent bars, cursor, keywords"
       },
       "bloom2": {
@@ -79,17 +79,17 @@
       },
       "red": {
         "$type": "color",
-        "$value": "#b8384f",
+        "$value": "#ae3249",
         "$description": "Thunder: Errors, deletions"
       },
       "amber": {
         "$type": "color",
-        "$value": "#9a5a0f",
+        "$value": "#8d520d",
         "$description": "Sunset: Warnings, numbers, modified"
       },
       "green": {
         "$type": "color",
-        "$value": "#28744a",
+        "$value": "#26704a",
         "$description": "Clear: Success, strings, additions"
       },
       "cyan": {
@@ -104,7 +104,7 @@
       },
       "sky": {
         "$type": "color",
-        "$value": "#3767b3",
+        "$value": "#2f5fae",
         "$description": "Sky: Bright blue, properties"
       },
       "lilac": {
