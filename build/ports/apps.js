@@ -34,7 +34,7 @@ function discord() {
     '--mention-foreground': c.bloom2, '--mention-background': rgba(c.bloom1, 0.16), '--control-brand-foreground': c.accent, '--control-brand-foreground-new': c.accent,
     // the brand scale (buttons, toggles, unread pills) goes rose
     '--brand-experiment': c.accentStrong, '--brand-experiment-560': c.bloom0, '--brand-500': c.accentStrong, '--brand-560': c.bloom0, '--brand-600': c.storm, '--brand-360': c.bloom1, '--brand-400': c.bloom1,
-    '--button-filled-brand-background': c.accentStrong, '--button-filled-brand-background-hover': c.bloom0, '--button-filled-brand-text': c.textBright,
+    '--button-filled-brand-background': c.accentStrong, '--button-filled-brand-background-hover': c.bloom0, '--button-filled-brand-text': c.onAccent,
     '--button-secondary-background': c.raised, '--button-secondary-background-hover': c.border,
     // lines, status, scrollbars
     '--border-faint': rgba(c.border, 0.5), '--border-subtle': rgba(c.border, 0.8), '--border-normal': c.border, '--border-strong': c.petal0,
@@ -48,7 +48,7 @@ function discord() {
   css.push('/* ---- Your background. Swap the gradient for a picture if you like:\n   --edx-bg: url("https://example.com/your-picture.jpg") center / cover fixed; */');
   css.push(':root {\n  --edx-bg:\n    radial-gradient(1200px 700px at 12% -10%, ' + rgba(c.bloom0, 0.38) + ', transparent 60%),\n    radial-gradient(900px 600px at 105% 15%, ' + rgba(c.dusk, 0.28) + ', transparent 60%),\n    radial-gradient(1100px 800px at 60% 120%, ' + rgba(c.storm, 0.26) + ', transparent 60%),\n    linear-gradient(160deg, ' + c.background + ' 0%, ' + c.frame + ' 100%);\n}');
   css.push('#app-mount, #app-mount > [class*="appMount"], [class*="appAsidePanelWrapper"] { background: var(--edx-bg) !important; background-attachment: fixed !important; }');
-  css.push(':root, .theme-dark, .theme-darker, .theme-midnight, .visual-refresh, .visual-refresh.theme-dark, .visual-refresh.theme-midnight {\n' +
+  css.push((L.state.light ? ':root, .theme-light, .visual-refresh.theme-light' : ':root, .theme-dark, .theme-darker, .theme-midnight, .visual-refresh, .visual-refresh.theme-dark, .visual-refresh.theme-midnight') + ' {\n' +
     Object.keys(v).map(function (k) { return '  ' + k + ': ' + v[k] + ' !important;'; }).join('\n') + '\n}');
   css.push('::selection { background: ' + rgba(c.accentStrong, 0.55) + '; color: ' + c.textBright + '; }');
   css.push('/* E_DX signature: a rose bar along the top of panels */\n[class*="userPopout"], [class*="userProfileInner"], [class*="outer_"][class*="user-profile"], [class*="focusLock"] [role="dialog"] { border-top: 3px solid ' + c.accent + ' !important; }');
@@ -81,7 +81,7 @@ function browsers() {
       gecko_android: { strict_min_version: '142.0' } },
     theme: { colors: { frame: c.frame, frame_inactive: c.frame, tab_background_text: c.text, tab_selected: c.background, tab_text: c.textBright, tab_line: c.accent,
       tab_loading: c.accent, toolbar: c.background, toolbar_text: c.text, toolbar_field: c.surface, toolbar_field_text: c.text, toolbar_field_border: c.border,
-      toolbar_field_focus: c.surface, toolbar_field_border_focus: c.accent, toolbar_field_highlight: c.accentStrong, toolbar_field_highlight_text: c.textBright,
+      toolbar_field_focus: c.surface, toolbar_field_border_focus: c.accent, toolbar_field_highlight: c.accentStrong, toolbar_field_highlight_text: c.onAccent,
       toolbar_top_separator: c.frame, toolbar_bottom_separator: c.border, toolbar_vertical_separator: c.border, popup: c.surface, popup_text: c.text,
       popup_border: c.border, popup_highlight: c.raised, popup_highlight_text: c.textBright, sidebar: c.surface, sidebar_text: c.text, sidebar_border: c.border,
       sidebar_highlight: c.raised, sidebar_highlight_text: c.textBright, icons: c.petal1, icons_attention: c.accent, ntp_background: c.background, ntp_text: c.text,

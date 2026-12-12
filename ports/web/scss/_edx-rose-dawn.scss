@@ -1,0 +1,70 @@
+// E_DX Rose Dawn 1.0.6
+// https://github.com/Edx-X11/E_DX-Rose (MIT). Made by build/build.js from palette.json.
+$edx-night0: #efe2e5; // Deep Night
+$edx-night1: #fbf4f5; // Night
+$edx-night2: #f5e9ec; // Panel
+$edx-night3: #ecd9de; // Raised
+$edx-night4: #dcc0c7; // Border
+$edx-petal0: #8a7180; // Fog
+$edx-petal1: #6a5160; // Dim
+$edx-petal2: #3a2430; // Ink
+$edx-petal3: #22121a; // Bright
+$edx-bloom0: #933f53; // Deep Rose
+$edx-bloom1: #a24a5f; // Rose
+$edx-bloom2: #8a3449; // Blush
+$edx-storm: #b0365e; // Storm
+$edx-red: #b8384f; // Thunder
+$edx-amber: #9a5a0f; // Sunset
+$edx-green: #28744a; // Clear
+$edx-cyan: #24706e; // Mist
+$edx-blue: #3461ad; // Rain
+$edx-sky: #3767b3; // Sky
+$edx-lilac: #7350b8; // Lilac
+$edx-dusk: #6b47a6; // Dusk
+$edx-snow: #556070; // Snow
+
+$edx-background: $edx-night1;
+$edx-surface: $edx-night2;
+$edx-raised: $edx-night3;
+$edx-frame: $edx-night0;
+$edx-border: $edx-night4;
+$edx-text: $edx-petal2;
+$edx-text-muted: $edx-petal1;
+$edx-text-faint: $edx-petal0;
+$edx-text-bright: $edx-petal3;
+$edx-accent: $edx-bloom1;
+$edx-accent-strong: $edx-bloom0;
+$edx-link: $edx-bloom2;
+$edx-error: $edx-red;
+$edx-danger: $edx-storm;
+$edx-warning: $edx-amber;
+$edx-success: $edx-green;
+$edx-info: $edx-blue;
+$edx-cursor: $edx-bloom1;
+$edx-selection: $edx-night3;
+$edx-selection-text: $edx-petal3;
+
+$edx-rose-dawn: (
+  "night0": #efe2e5,
+  "night1": #fbf4f5,
+  "night2": #f5e9ec,
+  "night3": #ecd9de,
+  "night4": #dcc0c7,
+  "petal0": #8a7180,
+  "petal1": #6a5160,
+  "petal2": #3a2430,
+  "petal3": #22121a,
+  "bloom0": #933f53,
+  "bloom1": #a24a5f,
+  "bloom2": #8a3449,
+  "storm": #b0365e,
+  "red": #b8384f,
+  "amber": #9a5a0f,
+  "green": #28744a,
+  "cyan": #24706e,
+  "blue": #3461ad,
+  "sky": #3767b3,
+  "lilac": #7350b8,
+  "dusk": #6b47a6,
+  "snow": #556070
+);

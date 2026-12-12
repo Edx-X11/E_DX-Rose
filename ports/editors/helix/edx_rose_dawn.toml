@@ -1,0 +1,75 @@
+# E_DX Rose Dawn 1.0.6
+# https://github.com/Edx-X11/E_DX-Rose (MIT). Made by build/build.js from palette.json.
+"ui.background" = { bg = "night1" }
+"ui.text" = "text"
+"ui.cursor" = { fg = "night1", bg = "bloom1" }
+"ui.cursor.primary" = { fg = "night1", bg = "bloom1" }
+"ui.cursor.match" = { fg = "bloom2", bg = "night3" }
+"ui.cursorline.primary" = { bg = "night2" }
+"ui.selection" = { bg = "night3" }
+"ui.linenr" = "faint"
+"ui.linenr.selected" = "bloom1"
+"ui.statusline" = { fg = "text", bg = "night0" }
+"ui.statusline.inactive" = { fg = "faint", bg = "night0" }
+"ui.popup" = { bg = "night2" }
+"ui.window" = "night4"
+"ui.help" = { fg = "text", bg = "night2" }
+"ui.menu" = { fg = "text", bg = "night2" }
+"ui.menu.selected" = { fg = "petal3", bg = "night3" }
+"ui.virtual.whitespace" = "night3"
+"ui.virtual.ruler" = { bg = "night2" }
+"comment" = { fg = "faint", modifiers = ["italic"] }
+"keyword" = "bloom1"
+"keyword.storage" = "lilac"
+"string" = "green"
+"constant" = "amber"
+"constant.numeric" = "amber"
+"constant.character.escape" = "bloom1"
+"function" = "sky"
+"type" = "cyan"
+"variable" = "text"
+"variable.parameter" = { fg = "petal1", modifiers = ["italic"] }
+"variable.other.member" = "bloom2"
+"operator" = "petal1"
+"punctuation" = "muted"
+"tag" = "red"
+"attribute" = "amber"
+"namespace" = "petal2"
+"markup.heading" = { fg = "bloom1", modifiers = ["bold"] }
+"markup.link.url" = "sky"
+"diff.plus" = "green"
+"diff.minus" = "red"
+"diff.delta" = "amber"
+"error" = "red"
+"warning" = "amber"
+"info" = "blue"
+"hint" = "cyan"
+"diagnostic.error" = { underline = { color = "red", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "amber", style = "curl" } }
+
+[palette]
+night0 = "#efe2e5"
+night1 = "#fbf4f5"
+night2 = "#f5e9ec"
+night3 = "#ecd9de"
+night4 = "#dcc0c7"
+petal0 = "#8a7180"
+petal1 = "#6a5160"
+petal2 = "#3a2430"
+petal3 = "#22121a"
+bloom0 = "#933f53"
+bloom1 = "#a24a5f"
+bloom2 = "#8a3449"
+storm = "#b0365e"
+red = "#b8384f"
+amber = "#9a5a0f"
+green = "#28744a"
+cyan = "#24706e"
+blue = "#3461ad"
+sky = "#3767b3"
+lilac = "#7350b8"
+dusk = "#6b47a6"
+snow = "#556070"
+text = "#3a2430"
+muted = "#6a5160"
+faint = "#8a7180"

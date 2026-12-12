@@ -18,6 +18,7 @@
   "keywords": [
     "theme",
     "dark",
+    "light",
     "rose",
     "pink",
     "edx"
@@ -28,6 +29,11 @@
         "label": "E_DX Rose",
         "uiTheme": "vs-dark",
         "path": "./themes/edx-rose-color-theme.json"
+      },
+      {
+        "label": "E_DX Rose Dawn",
+        "uiTheme": "vs",
+        "path": "./themes/edx-rose-dawn-color-theme.json"
       }
     ]
   }

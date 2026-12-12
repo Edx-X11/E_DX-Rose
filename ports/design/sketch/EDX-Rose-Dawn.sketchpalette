@@ -1,0 +1,160 @@
+{
+  "compatibleVersion": "2.0",
+  "pluginVersion": "2.22",
+  "colors": [
+    {
+      "name": "Deep Night",
+      "red": 0.9373,
+      "green": 0.8863,
+      "blue": 0.898,
+      "alpha": 1
+    },
+    {
+      "name": "Night",
+      "red": 0.9843,
+      "green": 0.9569,
+      "blue": 0.9608,
+      "alpha": 1
+    },
+    {
+      "name": "Panel",
+      "red": 0.9608,
+      "green": 0.9137,
+      "blue": 0.9255,
+      "alpha": 1
+    },
+    {
+      "name": "Raised",
+      "red": 0.9255,
+      "green": 0.851,
+      "blue": 0.8706,
+      "alpha": 1
+    },
+    {
+      "name": "Border",
+      "red": 0.8627,
+      "green": 0.7529,
+      "blue": 0.7804,
+      "alpha": 1
+    },
+    {
+      "name": "Fog",
+      "red": 0.5412,
+      "green": 0.4431,
+      "blue": 0.502,
+      "alpha": 1
+    },
+    {
+      "name": "Dim",
+      "red": 0.4157,
+      "green": 0.3176,
+      "blue": 0.3765,
+      "alpha": 1
+    },
+    {
+      "name": "Ink",
+      "red": 0.2275,
+      "green": 0.1412,
+      "blue": 0.1882,
+      "alpha": 1
+    },
+    {
+      "name": "Bright",
+      "red": 0.1333,
+      "green": 0.0706,
+      "blue": 0.102,
+      "alpha": 1
+    },
+    {
+      "name": "Deep Rose",
+      "red": 0.5765,
+      "green": 0.2471,
+      "blue": 0.3255,
+      "alpha": 1
+    },
+    {
+      "name": "Rose",
+      "red": 0.6353,
+      "green": 0.2902,
+      "blue": 0.3725,
+      "alpha": 1
+    },
+    {
+      "name": "Blush",
+      "red": 0.5412,
+      "green": 0.2039,
+      "blue": 0.2863,
+      "alpha": 1
+    },
+    {
+      "name": "Storm",
+      "red": 0.6902,
+      "green": 0.2118,
+      "blue": 0.3686,
+      "alpha": 1
+    },
+    {
+      "name": "Thunder",
+      "red": 0.7216,
+      "green": 0.2196,
+      "blue": 0.3098,
+      "alpha": 1
+    },
+    {
+      "name": "Sunset",
+      "red": 0.6039,
+      "green": 0.3529,
+      "blue": 0.0588,
+      "alpha": 1
+    },
+    {
+      "name": "Clear",
+      "red": 0.1569,
+      "green": 0.4549,
+      "blue": 0.2902,
+      "alpha": 1
+    },
+    {
+      "name": "Mist",
+      "red": 0.1412,
+      "green": 0.4392,
+      "blue": 0.4314,
+      "alpha": 1
+    },
+    {
+      "name": "Rain",
+      "red": 0.2039,
+      "green": 0.3804,
+      "blue": 0.6784,
+      "alpha": 1
+    },
+    {
+      "name": "Sky",
+      "red": 0.2157,
+      "green": 0.4039,
+      "blue": 0.702,
+      "alpha": 1
+    },
+    {
+      "name": "Lilac",
+      "red": 0.451,
+      "green": 0.3137,
+      "blue": 0.7216,
+      "alpha": 1
+    },
+    {
+      "name": "Dusk",
+      "red": 0.4196,
+      "green": 0.2784,
+      "blue": 0.651,
+      "alpha": 1
+    },
+    {
+      "name": "Snow",
+      "red": 0.3333,
+      "green": 0.3765,
+      "blue": 0.4392,
+      "alpha": 1
+    }
+  ]
+}

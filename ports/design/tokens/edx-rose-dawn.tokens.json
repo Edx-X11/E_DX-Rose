@@ -1,0 +1,209 @@
+{
+  "edx-rose-dawn": {
+    "$description": "The light version of E_DX Rose: soft blush backgrounds, deep plum text and rose accents, made for daytime.",
+    "night": {
+      "$description": "Backgrounds, from the deepest frame to raised surfaces and borders.",
+      "night0": {
+        "$type": "color",
+        "$value": "#efe2e5",
+        "$description": "Deep Night: Outer frame, title bars, terminal and editor gutters"
+      },
+      "night1": {
+        "$type": "color",
+        "$value": "#fbf4f5",
+        "$description": "Night: Main background"
+      },
+      "night2": {
+        "$type": "color",
+        "$value": "#f5e9ec",
+        "$description": "Panel: Panels, cards, sidebars, inactive tabs"
+      },
+      "night3": {
+        "$type": "color",
+        "$value": "#ecd9de",
+        "$description": "Raised: Buttons, hover, selection, active line"
+      },
+      "night4": {
+        "$type": "color",
+        "$value": "#dcc0c7",
+        "$description": "Border: Borders, dividers, scrollbars, inactive controls"
+      }
+    },
+    "petal": {
+      "$description": "Text, from quiet comments to the brightest highlight.",
+      "petal0": {
+        "$type": "color",
+        "$value": "#8a7180",
+        "$description": "Fog: Comments, placeholders, disabled text"
+      },
+      "petal1": {
+        "$type": "color",
+        "$value": "#6a5160",
+        "$description": "Dim: Secondary text, captions, line numbers"
+      },
+      "petal2": {
+        "$type": "color",
+        "$value": "#3a2430",
+        "$description": "Ink: Main text"
+      },
+      "petal3": {
+        "$type": "color",
+        "$value": "#22121a",
+        "$description": "Bright: Selected and emphasised text"
+      }
+    },
+    "bloom": {
+      "$description": "The rose accents that make it E_DX.",
+      "bloom0": {
+        "$type": "color",
+        "$value": "#933f53",
+        "$description": "Deep Rose: Primary buttons, active toggles, focus fill"
+      },
+      "bloom1": {
+        "$type": "color",
+        "$value": "#a24a5f",
+        "$description": "Rose: Headings, accent bars, cursor, keywords"
+      },
+      "bloom2": {
+        "$type": "color",
+        "$value": "#8a3449",
+        "$description": "Blush: Links, highlights"
+      }
+    },
+    "weather": {
+      "$description": "Signal colours, named after the weather board's conditions.",
+      "storm": {
+        "$type": "color",
+        "$value": "#b0365e",
+        "$description": "Storm: Danger buttons and fills (crashes, delete)"
+      },
+      "red": {
+        "$type": "color",
+        "$value": "#b8384f",
+        "$description": "Thunder: Errors, deletions"
+      },
+      "amber": {
+        "$type": "color",
+        "$value": "#9a5a0f",
+        "$description": "Sunset: Warnings, numbers, modified"
+      },
+      "green": {
+        "$type": "color",
+        "$value": "#28744a",
+        "$description": "Clear: Success, strings, additions"
+      },
+      "cyan": {
+        "$type": "color",
+        "$value": "#24706e",
+        "$description": "Mist: Types, info"
+      },
+      "blue": {
+        "$type": "color",
+        "$value": "#3461ad",
+        "$description": "Rain: Functions, information"
+      },
+      "sky": {
+        "$type": "color",
+        "$value": "#3767b3",
+        "$description": "Sky: Bright blue, properties"
+      },
+      "lilac": {
+        "$type": "color",
+        "$value": "#7350b8",
+        "$description": "Lilac: Constants, panel messages"
+      },
+      "dusk": {
+        "$type": "color",
+        "$value": "#6b47a6",
+        "$description": "Dusk: Night-time accent, decorators"
+      },
+      "snow": {
+        "$type": "color",
+        "$value": "#556070",
+        "$description": "Snow: Cool white, operators"
+      }
+    },
+    "role": {
+      "background": {
+        "$type": "color",
+        "$value": "{edx-rose-dawn.night.night1}"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{edx-rose-dawn.night.night2}"
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "{edx-rose-dawn.night.night3}"
+      },
+      "frame": {
+        "$type": "color",
+        "$value": "{edx-rose-dawn.night.night0}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{edx-rose-dawn.night.night4}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{edx-rose-dawn.petal.petal2}"
+      },
+      "textMuted": {
+        "$type": "color",
+        "$value": "{edx-rose-dawn.petal.petal1}"
+      },
+      "textFaint": {
+        "$type": "color",
+        "$value": "{edx-rose-dawn.petal.petal0}"
+      },
+      "textBright": {
+        "$type": "color",
+        "$value": "{edx-rose-dawn.petal.petal3}"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{edx-rose-dawn.bloom.bloom1}"
+      },
+      "accentStrong": {
+        "$type": "color",
+        "$value": "{edx-rose-dawn.bloom.bloom0}"
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{edx-rose-dawn.bloom.bloom2}"
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{edx-rose-dawn.weather.red}"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{edx-rose-dawn.weather.storm}"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{edx-rose-dawn.weather.amber}"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{edx-rose-dawn.weather.green}"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{edx-rose-dawn.weather.blue}"
+      },
+      "cursor": {
+        "$type": "color",
+        "$value": "{edx-rose-dawn.bloom.bloom1}"
+      },
+      "selection": {
+        "$type": "color",
+        "$value": "{edx-rose-dawn.night.night3}"
+      },
+      "selectionText": {
+        "$type": "color",
+        "$value": "{edx-rose-dawn.petal.petal3}"
+      }
+    }
+  }
+}

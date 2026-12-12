@@ -18,7 +18,7 @@ module.exports = function () {
   k += group('Colors:Complementary', c.frame, c.surface);
   k += group('Colors:Header', c.frame, c.surface);
   k += group('Colors:Header][Inactive', c.frame, c.surface);
-  k += group('Colors:Selection', c.accentStrong, mix(c.accentStrong, c.background, 0.3), c.textBright);
+  k += group('Colors:Selection', c.accentStrong, mix(c.accentStrong, c.background, 0.3), c.onAccent);
   k += group('Colors:Tooltip', c.surface, c.raised);
   k += group('Colors:View', c.background, c.surface);
   k += group('Colors:Window', c.surface, c.raised);
@@ -27,7 +27,7 @@ module.exports = function () {
   out['desktop/kde-plasma/EDXRose.colors'] = k;
 
   const define = function (pairs) { return pairs.map(function (p) { return '@define-color ' + p[0] + ' ' + p[1] + ';'; }).join('\n') + '\n'; };
-  const adw = [['accent_color', c.accent], ['accent_bg_color', c.accentStrong], ['accent_fg_color', c.textBright],
+  const adw = [['accent_color', c.accent], ['accent_bg_color', c.accentStrong], ['accent_fg_color', c.onAccent],
     ['destructive_color', c.error], ['destructive_bg_color', c.danger], ['destructive_fg_color', '#ffffff'],
     ['success_color', c.success], ['success_bg_color', mix(c.success, c.background, 0.45)], ['success_fg_color', c.textBright],
     ['warning_color', c.warning], ['warning_bg_color', mix(c.warning, c.background, 0.45)], ['warning_fg_color', c.textBright],
@@ -39,11 +39,11 @@ module.exports = function () {
     ['dialog_bg_color', c.surface], ['dialog_fg_color', c.text], ['popover_bg_color', c.surface], ['popover_fg_color', c.text], ['popover_shade_color', 'rgba(0,0,0,0.25)'],
     ['thumbnail_bg_color', c.surface], ['thumbnail_fg_color', c.text], ['shade_color', 'rgba(0,0,0,0.36)'], ['scrollbar_outline_color', 'rgba(0,0,0,0.5)']];
   out['desktop/gtk/gtk-4.0/gtk.css'] = L.header('/*', 'GTK 4 / libadwaita colours') .replace(/\n$/, '') + ' */\n' +
-    '/* Copy to ~/.config/gtk-4.0/gtk.css and use the dark style (prefer-dark). */\n' + define(adw);
+    '/* Copy to ~/.config/gtk-4.0/gtk.css and use the ' + (L.state.light ? 'light style (default).' : 'dark style (prefer-dark).') + ' */\n' + define(adw);
   out['desktop/gtk/gtk-3.0/gtk.css'] = L.header('/*', 'GTK 3 colours for Adwaita / adw-gtk3').replace(/\n$/, '') + ' */\n' +
-    '/* Copy to ~/.config/gtk-3.0/gtk.css. Works best with the adw-gtk3-dark theme. */\n' + define(adw.concat([
+    '/* Copy to ~/.config/gtk-3.0/gtk.css. Works best with the ' + (L.state.light ? 'adw-gtk3' : 'adw-gtk3-dark') + ' theme. */\n' + define(adw.concat([
       ['theme_bg_color', c.surface], ['theme_fg_color', c.text], ['theme_base_color', c.background], ['theme_text_color', c.text],
-      ['theme_selected_bg_color', c.accentStrong], ['theme_selected_fg_color', c.textBright], ['insensitive_bg_color', c.surface], ['insensitive_fg_color', c.textFaint],
+      ['theme_selected_bg_color', c.accentStrong], ['theme_selected_fg_color', c.onAccent], ['insensitive_bg_color', c.surface], ['insensitive_fg_color', c.textFaint],
       ['borders', c.border], ['unfocused_borders', c.border]]));
   return out;
 };

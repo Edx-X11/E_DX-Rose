@@ -30,15 +30,28 @@ def contrast(a, b):
     x, y = lum(a), lum(b)
     return (max(x, y) + 0.05) / (min(x, y) + 0.05)
 
-R = {r: colors[t] for r, t in palette['roles'].items()}
-# Text must be readable (WCAG AA 4.5:1) on every background it is used on
-for text in ('text', 'textMuted', 'textBright', 'accent', 'link', 'error', 'warning', 'success', 'info'):
-    for bg in ('background', 'surface'):
-        ratio = contrast(R[text], R[bg])
-        if ratio < 4.5: bad('palette.json', f'{text} on {bg} is {ratio:.2f}:1, needs 4.5')
-if contrast(R['textFaint'], R['background']) < 3: bad('palette.json', 'textFaint on background is under 3:1')
-for k in ('red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white'):
-    if contrast(palette['ansi'][k], R['background']) < 4.5: bad('palette.json', f'ansi {k} is hard to read on the background')
+# The dark palette and each variant (Rose Dawn) get the same readability checks
+VARIANTS = {v['id']: v for v in palette.get('variants', [])}
+for vid, v in [(None, None)] + list(VARIANTS.items()):
+    where = 'palette.json' + (f' ({vid})' if vid else '')
+    cols = dict(colors, **(v['colors'] if v else {}))
+    ansi = v['ansi'] if v else palette['ansi']
+    if v:
+        if set(v['colors']) != set(colors): bad(where, 'must give every colour id a shade')
+        if len(set(v['colors'].values())) != len(v['colors']): bad(where, 'two colours have the same hex')
+        for k, h in list(v['colors'].items()) + list(v['ansi'].items()):
+            if not HEX.match(h): bad(where, f'{k} is not #rrggbb lower case: {h}')
+    R = {r: cols[t] for r, t in palette['roles'].items()}
+    # Text must be readable (WCAG AA 4.5:1) on every background it is used on
+    for text in ('text', 'textMuted', 'textBright', 'accent', 'link', 'error', 'warning', 'success', 'info'):
+        for bg in ('background', 'surface'):
+            ratio = contrast(R[text], R[bg])
+            if ratio < 4.5: bad(where, f'{text} on {bg} is {ratio:.2f}:1, needs 4.5')
+    if contrast(R['textFaint'], R['background']) < 3: bad(where, 'textFaint on background is under 3:1')
+    # on a light background the dark ANSI colour is black, not white
+    for k in ('red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'black' if v and v.get('light') else 'white'):
+        if contrast(ansi[k], R['background']) < 4.5: bad(where, f'ansi {k} is hard to read on the background')
+    if v and v.get('light') and contrast('#ffffff', cols['bloom0']) < 4.5: bad(where, 'white text on bloom0 buttons is under 4.5:1')
 
 def read_ase(data):
     assert data[:4] == b'ASEF', 'no ASEF signature'
@@ -65,7 +78,8 @@ for dp, _, fs in os.walk(PORTS):
         try:
             if ext == '.ase':
                 got = read_ase(open(f, 'rb').read())
-                if [h for _, h in got] != list(colors.values()): bad(f, 'colours do not match palette.json')
+                want = [VARIANTS['dawn']['colors'][k] for k in colors] if '-Dawn' in n else list(colors.values())
+                if [h for _, h in got] != want: bad(f, 'colours do not match palette.json')
                 continue
             text = open(f, encoding='utf-8', newline='').read()
             if ext in ('.json', '.sublime-color-scheme', '.sketchpalette'): json.loads(text)
@@ -93,17 +107,18 @@ for dp, _, fs in os.walk(PORTS):
         except Exception as e:
             bad(f, f'does not parse: {e}')
 
-# Vim: load the colour scheme in a real Vim and make sure it reports no errors
-vimfile = os.path.join(PORTS, 'editors/vim/colors/edx-rose.vim')
-if shutil.which('vim') and os.path.exists(vimfile):
+# Vim: load each colour scheme in a real Vim and make sure it reports no errors
+for scheme in ('edx-rose', 'edx-rose-dawn'):
+  vimfile = os.path.join(PORTS, f'editors/vim/colors/{scheme}.vim')
+  if shutil.which('vim') and os.path.exists(vimfile):
     out = os.path.join(ROOT, '.vim-check.txt')
     subprocess.run(['vim', '-Nu', 'NONE', '-es', '-c', 'set termguicolors', '-c', f'redir! > {out}', '-c', f'silent! source {vimfile}',
                     '-c', 'echo "ERRMSG:" . v:errmsg', '-c', 'echo "NAME:" . g:colors_name', '-c', 'redir END', '-c', 'qa!'], capture_output=True, text=True, timeout=30)
     said = open(out, encoding='utf-8', errors='replace').read() if os.path.exists(out) else ''
     if os.path.exists(out): os.remove(out)
-    if 'ERRMSG:\n' not in said + '\n' or 'NAME:edx-rose' not in said: bad(vimfile, 'Vim reported a problem: ' + said.strip()[:300])
-else:
-    print('(vim not installed: skipped the Vim load test)')
+    if 'ERRMSG:\n' not in said + '\n' or f'NAME:{scheme}\n' not in said + '\n': bad(vimfile, 'Vim reported a problem: ' + said.strip()[:300])
+  else:
+    print(f'(vim not installed or {scheme}.vim missing: skipped the Vim load test)')
 
 if problems:
     print('\n'.join(problems)); print(f'\n{len(problems)} problem(s) in {checked} files.'); sys.exit(1)

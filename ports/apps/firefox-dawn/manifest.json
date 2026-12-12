@@ -1,0 +1,59 @@
+{
+  "manifest_version": 2,
+  "name": "E_DX Rose Dawn",
+  "version": "1.0.6",
+  "description": "The light version of E_DX Rose: soft blush backgrounds, deep plum text and rose accents, made for daytime.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "edx-rose-dawn@edx-x11.github.io",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  },
+  "theme": {
+    "colors": {
+      "frame": "#efe2e5",
+      "frame_inactive": "#efe2e5",
+      "tab_background_text": "#3a2430",
+      "tab_selected": "#fbf4f5",
+      "tab_text": "#22121a",
+      "tab_line": "#a24a5f",
+      "tab_loading": "#a24a5f",
+      "toolbar": "#fbf4f5",
+      "toolbar_text": "#3a2430",
+      "toolbar_field": "#f5e9ec",
+      "toolbar_field_text": "#3a2430",
+      "toolbar_field_border": "#dcc0c7",
+      "toolbar_field_focus": "#f5e9ec",
+      "toolbar_field_border_focus": "#a24a5f",
+      "toolbar_field_highlight": "#933f53",
+      "toolbar_field_highlight_text": "#ffffff",
+      "toolbar_top_separator": "#efe2e5",
+      "toolbar_bottom_separator": "#dcc0c7",
+      "toolbar_vertical_separator": "#dcc0c7",
+      "popup": "#f5e9ec",
+      "popup_text": "#3a2430",
+      "popup_border": "#dcc0c7",
+      "popup_highlight": "#ecd9de",
+      "popup_highlight_text": "#22121a",
+      "sidebar": "#f5e9ec",
+      "sidebar_text": "#3a2430",
+      "sidebar_border": "#dcc0c7",
+      "sidebar_highlight": "#ecd9de",
+      "sidebar_highlight_text": "#22121a",
+      "icons": "#6a5160",
+      "icons_attention": "#a24a5f",
+      "ntp_background": "#fbf4f5",
+      "ntp_text": "#3a2430",
+      "button_background_hover": "#ecd9de",
+      "button_background_active": "#dcc0c7"
+    }
+  }
+}

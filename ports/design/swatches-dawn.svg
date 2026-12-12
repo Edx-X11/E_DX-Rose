@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="924" viewBox="0 0 1200 924" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif">
+  <title>E_DX Rose Dawn palette</title>
+  <rect width="100%" height="100%" rx="18" fill="#efe2e5"/>
+  <rect x="0" y="0" width="100%" height="6" rx="3" fill="#a24a5f"/>
+  <text x="40" y="62" font-size="34" font-weight="700" fill="#22121a">E_DX Rose Dawn</text>
+  <text x="40" y="90" font-size="16" fill="#6a5160">22 colours · v1.0.6</text>
+  <g>
+    <rect x="74" y="110" width="140" height="110" rx="10" fill="#efe2e5" stroke="#dcc0c7"/>
+    <text x="78" y="242" font-size="15" font-weight="600" fill="#3a2430">night0</text>
+    <text x="78" y="262" font-size="13" fill="#6a5160" font-family="Consolas, monospace">#efe2e5</text>
+  </g>
+  <g>
+    <rect x="226" y="110" width="140" height="110" rx="10" fill="#fbf4f5" stroke="#dcc0c7"/>
+    <text x="230" y="242" font-size="15" font-weight="600" fill="#3a2430">night1</text>
+    <text x="230" y="262" font-size="13" fill="#6a5160" font-family="Consolas, monospace">#fbf4f5</text>
+  </g>
+  <g>
+    <rect x="378" y="110" width="140" height="110" rx="10" fill="#f5e9ec" stroke="#dcc0c7"/>
+    <text x="382" y="242" font-size="15" font-weight="600" fill="#3a2430">night2</text>
+    <text x="382" y="262" font-size="13" fill="#6a5160" font-family="Consolas, monospace">#f5e9ec</text>
+  </g>
+  <g>
+    <rect x="530" y="110" width="140" height="110" rx="10" fill="#ecd9de" stroke="#dcc0c7"/>
+    <text x="534" y="242" font-size="15" font-weight="600" fill="#3a2430">night3</text>
+    <text x="534" y="262" font-size="13" fill="#6a5160" font-family="Consolas, monospace">#ecd9de</text>
+  </g>
+  <g>
+    <rect x="682" y="110" width="140" height="110" rx="10" fill="#dcc0c7" stroke="#dcc0c7"/>
+    <text x="686" y="242" font-size="15" font-weight="600" fill="#3a2430">night4</text>
+    <text x="686" y="262" font-size="13" fill="#6a5160" font-family="Consolas, monospace">#dcc0c7</text>
+  </g>
+  <g>
+    <rect x="834" y="110" width="140" height="110" rx="10" fill="#8a7180" stroke="#dcc0c7"/>
+    <text x="838" y="242" font-size="15" font-weight="600" fill="#3a2430">petal0</text>
+    <text x="838" y="262" font-size="13" fill="#6a5160" font-family="Consolas, monospace">#8a7180</text>
+  </g>
+  <g>
+    <rect x="986" y="110" width="140" height="110" rx="10" fill="#6a5160" stroke="#dcc0c7"/>
+    <text x="990" y="242" font-size="15" font-weight="600" fill="#3a2430">petal1</text>
+    <text x="990" y="262" font-size="13" fill="#6a5160" font-family="Consolas, monospace">#6a5160</text>
+  </g>
+  <g>
+    <rect x="74" y="306" width="140" height="110" rx="10" fill="#3a2430" stroke="#dcc0c7"/>
+    <text x="78" y="438" font-size="15" font-weight="600" fill="#3a2430">petal2</text>
+    <text x="78" y="458" font-size="13" fill="#6a5160" font-family="Consolas, monospace">#3a2430</text>
+  </g>
+  <g>
+    <rect x="226" y="306" width="140" height="110" rx="10" fill="#22121a" stroke="#dcc0c7"/>
+    <text x="230" y="438" font-size="15" font-weight="600" fill="#3a2430">petal3</text>
+    <text x="230" y="458" font-size="13" fill="#6a5160" font-family="Consolas, monospace">#22121a</text>
+  </g>
+  <g>
+    <rect x="378" y="306" width="140" height="110" rx="10" fill="#933f53" stroke="#dcc0c7"/>
+    <text x="382" y="438" font-size="15" font-weight="600" fill="#3a2430">bloom0</text>
+    <text x="382" y="458" font-size="13" fill="#6a5160" font-family="Consolas, monospace">#933f53</text>
+  </g>
+  <g>
+    <rect x="530" y="306" width="140" height="110" rx="10" fill="#a24a5f" stroke="#dcc0c7"/>
+    <text x="534" y="438" font-size="15" font-weight="600" fill="#3a2430">bloom1</text>
+    <text x="534" y="458" font-size="13" fill="#6a5160" font-family="Consolas, monospace">#a24a5f</text>
+  </g>
+  <g>
+    <rect x="682" y="306" width="140" height="110" rx="10" fill="#8a3449" stroke="#dcc0c7"/>
+    <text x="686" y="438" font-size="15" font-weight="600" fill="#3a2430">bloom2</text>
+    <text x="686" y="458" font-size="13" fill="#6a5160" font-family="Consolas, monospace">#8a3449</text>
+  </g>
+  <g>
+    <rect x="834" y="306" width="140" height="110" rx="10" fill="#b0365e" stroke="#dcc0c7"/>
+    <text x="838" y="438" font-size="15" font-weight="600" fill="#3a2430">storm</text>
+    <text x="838" y="458" font-size="13" fill="#6a5160" font-family="Consolas, monospace">#b0365e</text>
+  </g>
+  <g>
+    <rect x="986" y="306" width="140" height="110" rx="10" fill="#b8384f" stroke="#dcc0c7"/>
+    <text x="990" y="438" font-size="15" font-weight="600" fill="#3a2430">red</text>
+    <text x="990" y="458" font-size="13" fill="#6a5160" font-family="Consolas, monospace">#b8384f</text>
+  </g>
+  <g>
+    <rect x="74" y="502" width="140" height="110" rx="10" fill="#9a5a0f" stroke="#dcc0c7"/>
+    <text x="78" y="634" font-size="15" font-weight="600" fill="#3a2430">amber</text>
+    <text x="78" y="654" font-size="13" fill="#6a5160" font-family="Consolas, monospace">#9a5a0f</text>
+  </g>
+  <g>
+    <rect x="226" y="502" width="140" height="110" rx="10" fill="#28744a" stroke="#dcc0c7"/>
+    <text x="230" y="634" font-size="15" font-weight="600" fill="#3a2430">green</text>
+    <text x="230" y="654" font-size="13" fill="#6a5160" font-family="Consolas, monospace">#28744a</text>
+  </g>
+  <g>
+    <rect x="378" y="502" width="140" height="110" rx="10" fill="#24706e" stroke="#dcc0c7"/>
+    <text x="382" y="634" font-size="15" font-weight="600" fill="#3a2430">cyan</text>
+    <text x="382" y="654" font-size="13" fill="#6a5160" font-family="Consolas, monospace">#24706e</text>
+  </g>
+  <g>
+    <rect x="530" y="502" width="140" height="110" rx="10" fill="#3461ad" stroke="#dcc0c7"/>
+    <text x="534" y="634" font-size="15" font-weight="600" fill="#3a2430">blue</text>
+    <text x="534" y="654" font-size="13" fill="#6a5160" font-family="Consolas, monospace">#3461ad</text>
+  </g>
+  <g>
+    <rect x="682" y="502" width="140" height="110" rx="10" fill="#3767b3" stroke="#dcc0c7"/>
+    <text x="686" y="634" font-size="15" font-weight="600" fill="#3a2430">sky</text>
+    <text x="686" y="654" font-size="13" fill="#6a5160" font-family="Consolas, monospace">#3767b3</text>
+  </g>
+  <g>
+    <rect x="834" y="502" width="140" height="110" rx="10" fill="#7350b8" stroke="#dcc0c7"/>
+    <text x="838" y="634" font-size="15" font-weight="600" fill="#3a2430">lilac</text>
+    <text x="838" y="654" font-size="13" fill="#6a5160" font-family="Consolas, monospace">#7350b8</text>
+  </g>
+  <g>
+    <rect x="986" y="502" width="140" height="110" rx="10" fill="#6b47a6" stroke="#dcc0c7"/>
+    <text x="990" y="634" font-size="15" font-weight="600" fill="#3a2430">dusk</text>
+    <text x="990" y="654" font-size="13" fill="#6a5160" font-family="Consolas, monospace">#6b47a6</text>
+  </g>
+  <g>
+    <rect x="74" y="698" width="140" height="110" rx="10" fill="#556070" stroke="#dcc0c7"/>
+    <text x="78" y="830" font-size="15" font-weight="600" fill="#3a2430">snow</text>
+    <text x="78" y="850" font-size="13" fill="#6a5160" font-family="Consolas, monospace">#556070</text>
+  </g>
+</svg>
