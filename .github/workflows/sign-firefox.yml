@@ -1,0 +1,47 @@
+# Signs the Firefox theme of a release that's already out, and attaches the .xpi to it.
+# Actions -> Sign Firefox theme -> Run workflow (leave the box empty for the newest release).
+# Needs the AMO_API_KEY and AMO_API_SECRET secrets (addons.mozilla.org -> Tools -> Manage API Keys).
+name: Sign Firefox theme
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, e.g. v1.0.1 (empty = the newest release)"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Pick the release
+        run: |
+          TAG="${{ inputs.tag }}"
+          [ -n "$TAG" ] || TAG=$(gh release view -R "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+          echo "TAG=$TAG" >> "$GITHUB_ENV"; echo "Release: $TAG"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Sign and attach
+        env:
+          AMO_API_KEY: ${{ secrets.AMO_API_KEY }}
+          AMO_API_SECRET: ${{ secrets.AMO_API_SECRET }}
+        run: |
+          AMO_API_KEY=$(printf '%s' "$AMO_API_KEY" | tr -d '[:space:]'); AMO_API_SECRET=$(printf '%s' "$AMO_API_SECRET" | tr -d '[:space:]')
+          if [ -z "$AMO_API_KEY" ] || [ -z "$AMO_API_SECRET" ]; then echo "::error::Add the AMO_API_KEY and AMO_API_SECRET secrets first."; exit 1; fi
+          V="${TAG#v}"; xpi="EDX-Rose-$V-firefox.xpi"
+          npx --yes web-ext@8 sign --source-dir ports/apps/firefox --artifacts-dir signed --channel unlisted \
+            --api-key "$AMO_API_KEY" --api-secret "$AMO_API_SECRET" --approval-timeout 900000
+          mv signed/*.xpi "$xpi"
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p SHA256SUMS -D in
+          (sha256sum "$xpi"; grep -v " $xpi\$" in/SHA256SUMS) | sort -k2 > SHA256SUMS
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" "$xpi" SHA256SUMS --clobber
+          echo "Attached $xpi to $TAG"
