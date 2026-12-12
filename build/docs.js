@@ -15,7 +15,7 @@ function seoHead() {
     sameAs: ['https://github.com/Edx-X11/E_DX-Rose'] };
   return '<link rel="canonical" href="' + SITE + '">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="' + esc(P.name) + '">\n' +
     '<meta property="og:title" content="' + esc(P.name) + ': a dark rose colour theme for every app">\n<meta property="og:description" content="' + esc(P.description) + '">\n' +
-    '<meta property="og:url" content="' + SITE + '">\n<meta property="og:image" content="' + SITE + 'swatches.svg">\n<meta name="author" content="Maddie/Matta (E_DX)">\n<meta name="twitter:card" content="summary">\n<meta name="robots" content="index, follow">\n' +
+    '<meta property="og:url" content="' + SITE + '">\n<meta property="og:image" content="' + SITE + 'swatches.svg">\n<meta name="author" content="Maddie/Matta (E_DX)">\n<meta name="twitter:card" content="summary">\n<meta name="robots" content="index, follow">\n<meta name="google-site-verification" content="t77h4sggH3XgYMzs8NRdiyl2HV5ctr5A-AEgLKgyeEc">\n' +
     '<script type="application/ld+json">' + JSON.stringify(ld).split('</').join('<\\/') + '</script>\n';
 }
 
