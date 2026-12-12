@@ -8,6 +8,7 @@ const path = require('path');
 const L = require('./lib');
 const { P, c } = L;
 const CATALOG = require('./catalog');
+const D = require('./dawn');
 
 const out = process.argv[2];
 if (!out) { console.error('Usage: node build/wiki.js <wiki folder>'); process.exit(2); }
@@ -19,12 +20,13 @@ const pages = {};
 
 pages.Home = '# ' + P.name + '\n\n' + P.description + '\n\n' +
   '![The palette](' + REPO + '/raw/main/ports/design/swatches.svg)\n\n' +
-  P.name + ' is one dark rose palette with ports for terminals, desktops, editors, design tools, game engines, phones and apps, so everything you use can match. ' +
+  P.name + ' is one dark rose palette, with a light version called Rose Dawn, and ports for terminals, desktops, editors, design tools, game engines, phones and apps, so everything you use can match. ' +
   'It started as the theme of the EDX Live Weather apps and E_DX SCREEN TERMINAL PLUS.\n\n' +
   '**Quick links:** [the palette page](' + SITE + ') (click a colour to copy it) · [download everything](' + REPO + '/archive/refs/heads/main.zip) · [README](' + REPO + '#readme)\n\n' +
   '## Pages\n\n| Page | What it covers |\n|---|---|\n' +
   '| [The Palette](The-Palette) | All ' + L.allColors().length + ' colours, the terminal colours, and what each one is for |\n' +
   '| [Colour Roles](Colour-Roles) | Which colour to use for backgrounds, text, links, errors and so on |\n' +
+  '| [Rose Dawn](Rose-Dawn) | The light version: its colours, and where each port\'s light file is |\n' +
   CATALOG.map(function (g) { return '| [' + g.group + '](' + slug(g.group) + ') | Install steps for ' + g.items.map(function (i) { return i[0].replace(/ \(.*\)$/, ''); }).slice(0, 4).join(', ') + (g.items.length > 4 ? ' and ' + (g.items.length - 4) + ' more' : '') + ' |'; }).join('\n') + '\n' +
   '| [Using It in Your Own UI](Using-It-in-Your-Own-UI) | CSS, Tailwind, design tokens, and the rules that make a design look like E_DX Rose |\n' +
   '| [Making a Port](Making-a-Port) | How the ports are generated and checked, and how to add a new one |\n\n' +
@@ -51,6 +53,16 @@ Object.keys(P.roles).forEach(function (k) {
 roles += '\n## The layers\n\n1. **Frame** (`night0`): title bars, gutters, the outermost edge.\n2. **Background** (`night1`): the page or editor.\n3. **Surface** (`night2`): cards, sidebars, panels.\n4. **Raised** (`night3`): hover, the selected row, the active line.\n5. **Border** (`night4`): lines between things, never text.\n';
 pages['Colour-Roles'] = roles;
 
+let dawn = '# Rose Dawn\n\n' + D.DAWN.description + '\n\n![The Rose Dawn palette](' + REPO + '/raw/main/ports/design/swatches-dawn.svg)\n\n' +
+  'Every colour keeps its id, name and job from the dark palette; only the shade changes. So anything built on the [roles](Colour-Roles) works in both: swap `edx-rose.css` for `edx-rose-dawn.css` and the whole design turns light.\n\n' +
+  '| Id | Name | Dark | Dawn | Contrast on the Dawn background |\n|---|---|---|---|---|\n' +
+  L.allColors().map(function (x) { const d = D.DAWN.colors[x.id]; return '| `' + x.id + '` | ' + x.name + ' | ' + sw(x.hex) + ' `' + x.hex + '` | ' + sw(d) + ' `' + d + '` | ' + L.contrast(d, D.DAWN.colors.night1).toFixed(2) + ':1 |'; }).join('\n') + '\n\n' +
+  '## Terminal colours\n\n| Colour | Normal | Bright |\n|---|---|---|\n' + ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white'].map(function (k) { const b = 'bright' + k[0].toUpperCase() + k.slice(1); return '| ' + k + ' | ' + sw(D.DAWN.ansi[k]) + ' `' + D.DAWN.ansi[k] + '` | ' + sw(D.DAWN.ansi[b]) + ' `' + D.DAWN.ansi[b] + '` |'; }).join('\n') + '\n\n' +
+  'In a light terminal, `black` is the dark text colour and `white` the light one, the other way round from the dark palette.\n\n' +
+  '## Getting it\n\n' + D.RULE + '\n\n| Port | Rose Dawn |\n|---|---|\n' + D.WHERE.map(function (w) { return '| ' + w[0] + ' | ' + w[1] + ' |'; }).join('\n') + '\n\n' +
+  '## Readability\n\nRose Dawn passes the same checks as the dark palette: every text colour is at least **4.5:1** on its background and panels, and buttons use white text on `bloom0`.\n';
+pages['Rose-Dawn'] = dawn;
+
 CATALOG.forEach(function (g) {
   let s = '# ' + g.group + '\n\nAll files are in [`ports/`](' + REPO + '/tree/main/ports). Each port below links to its folder.\n\n';
   g.items.forEach(function (i) {
@@ -72,7 +84,7 @@ pages['Making-a-Port'] = '# Making a Port\n\nNothing in `ports/` is edited by ha
   '## Changing a colour\n\nChange it in `palette.json` and rebuild. Every port changes with it, and the contrast checks tell you if text got hard to read.\n\n' +
   '## Updating this wiki\n\n```sh\ngit clone ' + REPO + '.wiki.git ../E_DX-Rose.wiki\nnode build/wiki.js ../E_DX-Rose.wiki\n```\n';
 
-pages._Sidebar = '**' + P.name + '**\n\n- [Home](Home)\n- [The Palette](The-Palette)\n- [Colour Roles](Colour-Roles)\n\n**Ports**\n\n' +
+pages._Sidebar = '**' + P.name + '**\n\n- [Home](Home)\n- [The Palette](The-Palette)\n- [Colour Roles](Colour-Roles)\n- [Rose Dawn (light)](Rose-Dawn)\n\n**Ports**\n\n' +
   CATALOG.map(function (g) { return '- [' + g.group + '](' + slug(g.group) + ')'; }).join('\n') +
   '\n\n**More**\n\n- [Using It in Your Own UI](Using-It-in-Your-Own-UI)\n- [Making a Port](Making-a-Port)\n- [Palette page](' + SITE + ')\n';
 pages._Footer = P.name + ' ' + P.version + ' · MIT · by [E_DX](https://github.com/Edx-X11)\n';

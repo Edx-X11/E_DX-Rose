@@ -1,0 +1,17 @@
+# E_DX Rose Dawn 1.0.6
+# https://github.com/Edx-X11/E_DX-Rose (MIT). Made by build/build.js from palette.json.
+# Include it from ~/.gitconfig:  [include] path = /path/to/edx-rose-dawn.gitconfig
+[delta "edx-rose-dawn"]
+    light = true
+    syntax-theme = EDX Rose Dawn
+    file-style = "#a24a5f" bold
+    hunk-header-style = file line-number syntax
+    hunk-header-decoration-style = "#dcc0c7" box
+    line-numbers = true
+    line-numbers-minus-style = "#b8384f"
+    line-numbers-plus-style = "#28744a"
+    line-numbers-zero-style = "#8a7180"
+    minus-style = syntax "#eeced4"
+    minus-emph-style = syntax "#e0a9b3"
+    plus-style = syntax "#d5ddd6"
+    plus-emph-style = syntax "#abc3b4"

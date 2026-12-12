@@ -1,0 +1,35 @@
+# E_DX Rose Dawn 1.0.6
+# https://github.com/Edx-X11/E_DX-Rose (MIT). Made by build/build.js from palette.json.
+
+[colors.primary]
+background = "#fbf4f5"
+foreground = "#3a2430"
+dim_foreground = "#6a5160"
+
+[colors.cursor]
+text = "#fbf4f5"
+cursor = "#a24a5f"
+
+[colors.selection]
+text = "#22121a"
+background = "#dcc0c7"
+
+[colors.normal]
+black = "#3a2430"
+red = "#b8384f"
+green = "#28744a"
+yellow = "#9a5a0f"
+blue = "#3461ad"
+magenta = "#a24a5f"
+cyan = "#24706e"
+white = "#dcc0c7"
+
+[colors.bright]
+black = "#6a5160"
+red = "#c8485f"
+green = "#358a59"
+yellow = "#ad6a1c"
+blue = "#4a73bd"
+magenta = "#b8606f"
+cyan = "#2e807d"
+white = "#fbf4f5"

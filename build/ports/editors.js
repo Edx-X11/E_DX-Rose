@@ -82,10 +82,10 @@ function vscode() {
   ];
   const semantic = { 'function': S.func, method: S.func, 'class': S.type, 'interface': S.type, type: S.type, 'enum': S.type, enumMember: S.constant,
     parameter: S.parameter, property: S.property, variable: S.variable, 'variable.readonly': S.constant, namespace: c.petal2, macro: S.keyword };
-  const theme = { $schema: 'vscode://schemas/color-theme', name: P.name, type: 'dark', semanticHighlighting: true, colors: colors, semanticTokenColors: semantic, tokenColors: tokenColors };
+  const theme = { $schema: 'vscode://schemas/color-theme', name: P.name, type: L.state.light ? 'light' : 'dark', semanticHighlighting: true, colors: colors, semanticTokenColors: semantic, tokenColors: tokenColors };
   const pkg = { name: 'edx-rose', displayName: P.name, description: P.description, version: P.version, publisher: 'Edx-X11', license: 'MIT',
-    repository: { type: 'git', url: P.homepage }, engines: { vscode: '^1.70.0' }, categories: ['Themes'], keywords: ['theme', 'dark', 'rose', 'pink', 'edx'],
-    contributes: { themes: [{ label: P.name, uiTheme: 'vs-dark', path: './themes/edx-rose-color-theme.json' }] } };
+    repository: { type: 'git', url: P.homepage }, engines: { vscode: '^1.70.0' }, categories: ['Themes'], keywords: ['theme', 'dark', 'light', 'rose', 'pink', 'edx'],
+    contributes: { themes: [{ label: P.name, uiTheme: L.state.light ? 'vs' : 'vs-dark', path: './themes/edx-rose-color-theme.json' }] } };
   return { 'editors/vscode/package.json': JSON.stringify(pkg, null, 2) + '\n',
     'editors/vscode/themes/edx-rose-color-theme.json': JSON.stringify(theme, null, 2) + '\n',
     'editors/vscode/README.md': '# ' + P.name + ' for VS Code\n\nInstall from this folder: copy it to `~/.vscode/extensions/edx-rose` (or `%USERPROFILE%\\.vscode\\extensions\\edx-rose` on Windows), restart VS Code, then choose **Preferences: Color Theme → ' + P.name + '**.\n\nTo make a `.vsix`: `npx @vscode/vsce package` in this folder. VSCodium, Cursor and other VS Code forks use the same files.\n' };
@@ -100,7 +100,7 @@ function jetbrains() {
     return v + '        </value>\n      </option>\n';
   };
   const col = function (n, hex) { return '    <option name="' + n + '" value="' + noHash(hex) + '" />\n'; };
-  let x = '<?xml version="1.0" encoding="UTF-8"?>\n<!-- ' + P.name + ' ' + P.version + ' (' + P.homepage + ', MIT) -->\n<scheme name="' + P.name + '" version="142" parent_scheme="Darcula">\n  <colors>\n' +
+  let x = '<?xml version="1.0" encoding="UTF-8"?>\n<!-- ' + P.name + ' ' + P.version + ' (' + P.homepage + ', MIT) -->\n<scheme name="' + P.name + '" version="142" parent_scheme="' + (L.state.light ? 'Default' : 'Darcula') + '">\n  <colors>\n' +
     col('CARET_COLOR', c.cursor) + col('CARET_ROW_COLOR', c.surface) + col('SELECTION_BACKGROUND', mix(c.accentStrong, c.background, 0.35)) +
     col('SELECTION_FOREGROUND', c.textBright) + col('LINE_NUMBERS_COLOR', c.textFaint) + col('LINE_NUMBER_ON_CARET_ROW_COLOR', c.accent) +
     col('GUTTER_BACKGROUND', c.background) + col('INDENT_GUIDE', c.raised) + col('SELECTED_INDENT_GUIDE', c.border) + col('RIGHT_MARGIN_COLOR', c.raised) +
@@ -153,7 +153,7 @@ function vim() {
     s += ' guifg=' + (h[1] || 'NONE') + ' guibg=' + (h[2] || 'NONE') + ' gui=' + (h[3] || 'NONE') + ' cterm=' + (h[3] && h[3] !== 'undercurl' ? h[3] : 'NONE');
     return s;
   };
-  let v = header('"') + '" Works in Vim 8+ and Neovim (needs termguicolors / a true-colour terminal).\n\nhi clear\nif exists("syntax_on")\n  syntax reset\nendif\nset background=dark\nlet g:colors_name = "edx-rose"\n\n' +
+  let v = header('"') + '" Works in Vim 8+ and Neovim (needs termguicolors / a true-colour terminal).\n\nhi clear\nif exists("syntax_on")\n  syntax reset\nendif\nset background=' + (L.state.light ? 'light' : 'dark') + '\nlet g:colors_name = "edx-rose"\n\n' +
     'if has("nvim")\n' + hi.filter(function (h) { return h[0][0] === '@' || /^(NormalFloat|FloatBorder|WinSeparator|CurSearch|Diagnostic|GitSigns|Whitespace)/.test(h[0]); }).map(function (h) { return '  ' + line(h); }).join('\n') + '\nendif\n\n' +
     hi.filter(function (h) { return !(h[0][0] === '@' || /^(NormalFloat|FloatBorder|WinSeparator|CurSearch|Diagnostic|GitSigns|Whitespace)/.test(h[0])); }).map(line).join('\n') + '\n\n';
   v += 'if has("nvim")\n' + L.ANSI_ORDER.map(function (k, i) { return '  let g:terminal_color_' + i + ' = "' + ansi[k] + '"'; }).join('\n') + '\nelse\n  let g:terminal_ansi_colors = [' + L.ANSI_ORDER.map(function (k) { return '"' + ansi[k] + '"'; }).join(', ') + ']\nendif\n';
@@ -243,7 +243,7 @@ function zed() {
       'string.escape': { color: S.escape }, 'string.regex': { color: S.regex }, title: { color: S.heading, font_weight: 700 }, link_uri: { color: S.link } } };
   L.ANSI_ORDER.forEach(function (k) { style['terminal.ansi.' + k.replace(/[A-Z]/g, function (m) { return '_' + m.toLowerCase(); })] = ansi[k]; });
   return { 'editors/zed/edx-rose.json': JSON.stringify({ $schema: 'https://zed.dev/schema/themes/v0.2.0.json', name: P.name, author: P.author,
-    themes: [{ name: P.name, appearance: 'dark', style: style }] }, null, 2) + '\n' };
+    themes: [{ name: P.name, appearance: L.state.light ? 'light' : 'dark', style: style }] }, null, 2) + '\n' };
 }
 
 function emacs() {
@@ -281,7 +281,7 @@ function notepadpp() {
 
 function delta() {
   return { 'tools/delta/edx-rose.gitconfig': header('#') + '# Include it from ~/.gitconfig:  [include] path = /path/to/edx-rose.gitconfig\n' +
-    '[delta "edx-rose"]\n    dark = true\n    syntax-theme = EDX Rose\n    file-style = "' + c.bloom1 + '" bold\n    hunk-header-style = file line-number syntax\n' +
+    '[delta "edx-rose"]\n    ' + (L.state.light ? 'light' : 'dark') + ' = true\n    syntax-theme = EDX Rose\n    file-style = "' + c.bloom1 + '" bold\n    hunk-header-style = file line-number syntax\n' +
     '    hunk-header-decoration-style = "' + c.border + '" box\n    line-numbers = true\n    line-numbers-minus-style = "' + c.red + '"\n    line-numbers-plus-style = "' + c.green + '"\n' +
     '    line-numbers-zero-style = "' + c.textFaint + '"\n    minus-style = syntax "' + mix(c.red, c.background, 0.8) + '"\n    minus-emph-style = syntax "' + mix(c.red, c.background, 0.6) + '"\n' +
     '    plus-style = syntax "' + mix(c.green, c.background, 0.82) + '"\n    plus-emph-style = syntax "' + mix(c.green, c.background, 0.62) + '"\n' };

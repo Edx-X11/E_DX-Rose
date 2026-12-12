@@ -5,13 +5,33 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const P = JSON.parse(fs.readFileSync(path.join(ROOT, 'palette.json'), 'utf8'));
+const BASE = fs.readFileSync(path.join(ROOT, 'palette.json'), 'utf8');
+const P = JSON.parse(BASE);
+const VARIANTS = P.variants || [];
 
 // c.night1 -> '#160c12', c.text -> role lookup
 const c = {};
-P.groups.forEach(function (g) { g.colors.forEach(function (x) { c[x.id] = x.hex; }); });
-Object.keys(P.roles).forEach(function (r) { c[r] = c[P.roles[r]]; });
-const ansi = P.ansi;
+const ansi = {};
+// Which variant the ports are being made for: null is the dark original, 'dawn' the light one.
+// P, c and ansi are changed in place, so every generator (which reads them) follows along.
+const state = { variant: null, light: false };
+function useVariant(id) {
+  const base = JSON.parse(BASE);
+  const v = id ? VARIANTS.find(function (x) { return x.id === id; }) : null;
+  if (id && !v) throw new Error('No variant ' + id + ' in palette.json');
+  P.name = v ? v.name : base.name; P.slug = v ? v.slug : base.slug; P.description = v ? v.description : base.description;
+  P.groups.forEach(function (g, gi) { g.colors.forEach(function (x, xi) { x.hex = v && v.colors[x.id] ? v.colors[x.id] : base.groups[gi].colors[xi].hex; }); });
+  Object.keys(ansi).forEach(function (k) { delete ansi[k]; });
+  Object.assign(ansi, v ? v.ansi : base.ansi);
+  P.ansi = ansi;
+  Object.keys(c).forEach(function (k) { delete c[k]; });
+  P.groups.forEach(function (g) { g.colors.forEach(function (x) { c[x.id] = x.hex; }); });
+  Object.keys(P.roles).forEach(function (r) { c[r] = c[P.roles[r]]; });
+  // text on a filled accent button: the bright petal on dark, white on light
+  c.onAccent = v && v.light ? '#ffffff' : c.textBright;
+  state.variant = id || null; state.light = !!(v && v.light);
+}
+useVariant(null);
 const ANSI_ORDER = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white',
   'brightBlack', 'brightRed', 'brightGreen', 'brightYellow', 'brightBlue', 'brightMagenta', 'brightCyan', 'brightWhite'];
 
@@ -33,5 +53,5 @@ function header(comment, extra) {
   return comment + ' ' + P.name + ' ' + P.version + (extra ? ': ' + extra : '') + '\n' + comment + ' ' + P.homepage + ' (MIT). Made by build/build.js from palette.json.\n';
 }
 
-module.exports = { P: P, c: c, ansi: ansi, ANSI_ORDER: ANSI_ORDER, rgb: rgb, hexOf: hexOf, mix: mix, alpha: alpha, rgbStr: rgbStr, noHash: noHash,
+module.exports = { P: P, c: c, ansi: ansi, state: state, useVariant: useVariant, VARIANTS: VARIANTS, ANSI_ORDER: ANSI_ORDER, rgb: rgb, hexOf: hexOf, mix: mix, alpha: alpha, rgbStr: rgbStr, noHash: noHash,
   luminance: luminance, contrast: contrast, allColors: allColors, header: header, ROOT: ROOT };

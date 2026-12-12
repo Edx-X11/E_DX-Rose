@@ -17,13 +17,13 @@ module.exports = [
   ] },
   { group: 'Desktops', items: [
     ['KDE Plasma', 'desktop/kde-plasma', 'Copy `EDXRose.colors` to `~/.local/share/color-schemes/`, then System Settings → Colors & Themes → Colors → E_DX Rose. Or run `plasma-apply-colorscheme EDXRose`.'],
-    ['GTK 4 / libadwaita (GNOME apps)', 'desktop/gtk', 'Copy `gtk-4.0/gtk.css` to `~/.config/gtk-4.0/gtk.css` and use the dark style. Back up any `gtk.css` you already have first.'],
-    ['GTK 3', 'desktop/gtk', 'Copy `gtk-3.0/gtk.css` to `~/.config/gtk-3.0/gtk.css`. Works best with the adw-gtk3-dark theme.'],
-    ['Windows 10 / 11 accent', 'desktop/windows', 'Double-click `EDX-Rose-accent.reg`, then sign out and back in. Turn on Settings → Personalisation → Colours → Dark.']
+    ['GTK 4 / libadwaita (GNOME apps)', 'desktop/gtk', 'Copy `gtk-4.0/gtk.css` to `~/.config/gtk-4.0/gtk.css` and use the dark style (Rose Dawn: `gtk-dawn.css`, light style). Back up any `gtk.css` you already have first.'],
+    ['GTK 3', 'desktop/gtk', 'Copy `gtk-3.0/gtk.css` to `~/.config/gtk-3.0/gtk.css`. Works best with the adw-gtk3-dark theme (Rose Dawn: `gtk-dawn.css` with adw-gtk3).'],
+    ['Windows 10 / 11 accent', 'desktop/windows', 'Double-click `EDX-Rose-accent.reg`, then sign out and back in. Works with Windows in dark or light mode (Settings → Personalisation → Colours).']
   ] },
   { group: 'Editors and dev tools', items: [
     ['VS Code (and VSCodium, Cursor)', 'editors/vscode', 'Copy the folder to `~/.vscode/extensions/edx-rose`, restart, then Preferences: Color Theme → E_DX Rose. `npx @vscode/vsce package` makes a .vsix.'],
-    ['JetBrains IDEs', 'editors/jetbrains', 'Settings → Editor → Color Scheme → ⚙ → Import Scheme → `EDX_Rose.icls`. Pair it with the Darcula UI.'],
+    ['JetBrains IDEs', 'editors/jetbrains', 'Settings → Editor → Color Scheme → ⚙ → Import Scheme → `EDX_Rose.icls`. Pair it with the Darcula UI (Rose Dawn: `EDX_Rose_Dawn.icls` with the Light UI).'],
     ['Vim / Neovim', 'editors/vim', 'Copy `colors/edx-rose.vim` to `~/.vim/colors/` (Neovim: `~/.config/nvim/colors/`), then `set termguicolors` and `colorscheme edx-rose`.'],
     ['Sublime Text', 'editors/sublime-text', 'Copy `EDX Rose.sublime-color-scheme` to your Packages/User folder and pick it in UI: Select Color Scheme.'],
     ['Helix', 'editors/helix', 'Copy `edx_rose.toml` to `~/.config/helix/themes/` and set `theme = "edx_rose"`.'],
@@ -61,6 +61,6 @@ module.exports = [
     ['Firefox', 'apps/firefox', 'Releases include `EDX-Rose-<version>-firefox.xpi`, signed by Mozilla when the repository has its add-ons key: open it in Firefox and click Add, and it stays installed. To try it without that: `about:debugging` → This Firefox → Load Temporary Add-on → `manifest.json`.'],
     ['Chrome, Edge, Brave, Vivaldi', 'apps/chromium', '`chrome://extensions` → Developer mode → Load unpacked → pick the `chromium` folder.'],
     ['Spotify (Spicetify)', 'apps/spicetify', 'Copy the `EDXRose` folder to `spicetify config-dir`/Themes, then `spicetify config current_theme EDXRose color_scheme EDXRose && spicetify apply`.'],
-    ['Obsidian', 'apps/obsidian', 'Copy the `EDX Rose` folder to `<vault>/.obsidian/themes/`, then Settings → Appearance → Themes → E_DX Rose (dark mode).']
+    ['Obsidian', 'apps/obsidian', 'Copy the `EDX Rose` folder to `<vault>/.obsidian/themes/`, then Settings → Appearance → Themes → E_DX Rose. It follows Obsidian\'s mode: dark is E_DX Rose, light is Rose Dawn.']
   ] }
 ];

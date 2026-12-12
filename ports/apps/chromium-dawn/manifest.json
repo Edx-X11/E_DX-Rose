@@ -1,0 +1,87 @@
+{
+  "manifest_version": 3,
+  "name": "E_DX Rose Dawn",
+  "version": "1.0.6",
+  "description": "The light version of E_DX Rose: soft blush backgrounds, deep plum text and rose accents, made for daytime.",
+  "theme": {
+    "colors": {
+      "frame": [
+        239,
+        226,
+        229
+      ],
+      "frame_inactive": [
+        239,
+        226,
+        229
+      ],
+      "frame_incognito": [
+        239,
+        226,
+        229
+      ],
+      "toolbar": [
+        251,
+        244,
+        245
+      ],
+      "tab_text": [
+        34,
+        18,
+        26
+      ],
+      "tab_background_text": [
+        106,
+        81,
+        96
+      ],
+      "bookmark_text": [
+        58,
+        36,
+        48
+      ],
+      "ntp_background": [
+        251,
+        244,
+        245
+      ],
+      "ntp_text": [
+        58,
+        36,
+        48
+      ],
+      "ntp_link": [
+        138,
+        52,
+        73
+      ],
+      "omnibox_background": [
+        245,
+        233,
+        236
+      ],
+      "omnibox_text": [
+        58,
+        36,
+        48
+      ],
+      "toolbar_button_icon": [
+        106,
+        81,
+        96
+      ],
+      "button_background": [
+        236,
+        217,
+        222
+      ]
+    },
+    "tints": {
+      "buttons": [
+        -1,
+        -1,
+        -1
+      ]
+    }
+  }
+}

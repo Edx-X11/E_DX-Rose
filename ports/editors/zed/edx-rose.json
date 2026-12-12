@@ -124,6 +124,128 @@
         "terminal.ansi.bright_cyan": "#9ad9d6",
         "terminal.ansi.bright_white": "#fff4f6"
       }
+    },
+    {
+      "name": "E_DX Rose Dawn",
+      "appearance": "light",
+      "style": {
+        "background": "#fbf4f5",
+        "editor.background": "#fbf4f5",
+        "editor.foreground": "#3a2430",
+        "editor.gutter.background": "#fbf4f5",
+        "editor.active_line.background": "#f5e9ec",
+        "editor.line_number": "#8a7180",
+        "editor.active_line_number": "#a24a5f",
+        "surface.background": "#f5e9ec",
+        "elevated_surface.background": "#f5e9ec",
+        "panel.background": "#f5e9ec",
+        "title_bar.background": "#efe2e5",
+        "status_bar.background": "#efe2e5",
+        "tab_bar.background": "#efe2e5",
+        "tab.active_background": "#fbf4f5",
+        "tab.inactive_background": "#efe2e5",
+        "toolbar.background": "#fbf4f5",
+        "border": "#dcc0c7",
+        "border.variant": "#ecd9de",
+        "element.background": "#ecd9de",
+        "element.hover": "#ecd9de",
+        "element.selected": "#933f5373",
+        "text": "#3a2430",
+        "text.muted": "#6a5160",
+        "text.placeholder": "#8a7180",
+        "text.accent": "#a24a5f",
+        "icon.accent": "#a24a5f",
+        "error": "#b8384f",
+        "warning": "#9a5a0f",
+        "success": "#28744a",
+        "info": "#3461ad",
+        "created": "#28744a",
+        "modified": "#9a5a0f",
+        "deleted": "#b8384f",
+        "terminal.background": "#fbf4f5",
+        "terminal.foreground": "#3a2430",
+        "players": [
+          {
+            "cursor": "#a24a5f",
+            "selection": "#933f5373",
+            "background": "#a24a5f"
+          }
+        ],
+        "syntax": {
+          "comment": {
+            "color": "#9e8c99",
+            "font_style": "italic"
+          },
+          "keyword": {
+            "color": "#e7a3ad"
+          },
+          "string": {
+            "color": "#8fd6a5"
+          },
+          "number": {
+            "color": "#f0a359"
+          },
+          "constant": {
+            "color": "#f0a359"
+          },
+          "boolean": {
+            "color": "#f0a359"
+          },
+          "function": {
+            "color": "#8cb0e8"
+          },
+          "type": {
+            "color": "#78c2c0"
+          },
+          "variable": {
+            "color": "#f1dfe3"
+          },
+          "property": {
+            "color": "#f3c1c9"
+          },
+          "operator": {
+            "color": "#b9a0a7"
+          },
+          "punctuation": {
+            "color": "#b9a0a7"
+          },
+          "tag": {
+            "color": "#ec7a98"
+          },
+          "attribute": {
+            "color": "#f0a359"
+          },
+          "string.escape": {
+            "color": "#e7a3ad"
+          },
+          "string.regex": {
+            "color": "#78c2c0"
+          },
+          "title": {
+            "color": "#e7a3ad",
+            "font_weight": 700
+          },
+          "link_uri": {
+            "color": "#f3c1c9"
+          }
+        },
+        "terminal.ansi.black": "#3a2430",
+        "terminal.ansi.red": "#b8384f",
+        "terminal.ansi.green": "#28744a",
+        "terminal.ansi.yellow": "#9a5a0f",
+        "terminal.ansi.blue": "#3461ad",
+        "terminal.ansi.magenta": "#a24a5f",
+        "terminal.ansi.cyan": "#24706e",
+        "terminal.ansi.white": "#dcc0c7",
+        "terminal.ansi.bright_black": "#6a5160",
+        "terminal.ansi.bright_red": "#c8485f",
+        "terminal.ansi.bright_green": "#358a59",
+        "terminal.ansi.bright_yellow": "#ad6a1c",
+        "terminal.ansi.bright_blue": "#4a73bd",
+        "terminal.ansi.bright_magenta": "#b8606f",
+        "terminal.ansi.bright_cyan": "#2e807d",
+        "terminal.ansi.bright_white": "#fbf4f5"
+      }
     }
   ]
 }

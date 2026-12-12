@@ -1,0 +1,348 @@
+{
+  "name": "E_DX Rose Dawn",
+  "version": "1.0.6",
+  "colors": {
+    "night0": {
+      "hex": "#efe2e5",
+      "rgb": [
+        239,
+        226,
+        229
+      ],
+      "name": "Deep Night",
+      "group": "Night",
+      "use": "Outer frame, title bars, terminal and editor gutters"
+    },
+    "night1": {
+      "hex": "#fbf4f5",
+      "rgb": [
+        251,
+        244,
+        245
+      ],
+      "name": "Night",
+      "group": "Night",
+      "use": "Main background"
+    },
+    "night2": {
+      "hex": "#f5e9ec",
+      "rgb": [
+        245,
+        233,
+        236
+      ],
+      "name": "Panel",
+      "group": "Night",
+      "use": "Panels, cards, sidebars, inactive tabs"
+    },
+    "night3": {
+      "hex": "#ecd9de",
+      "rgb": [
+        236,
+        217,
+        222
+      ],
+      "name": "Raised",
+      "group": "Night",
+      "use": "Buttons, hover, selection, active line"
+    },
+    "night4": {
+      "hex": "#dcc0c7",
+      "rgb": [
+        220,
+        192,
+        199
+      ],
+      "name": "Border",
+      "group": "Night",
+      "use": "Borders, dividers, scrollbars, inactive controls"
+    },
+    "petal0": {
+      "hex": "#8a7180",
+      "rgb": [
+        138,
+        113,
+        128
+      ],
+      "name": "Fog",
+      "group": "Petal",
+      "use": "Comments, placeholders, disabled text"
+    },
+    "petal1": {
+      "hex": "#6a5160",
+      "rgb": [
+        106,
+        81,
+        96
+      ],
+      "name": "Dim",
+      "group": "Petal",
+      "use": "Secondary text, captions, line numbers"
+    },
+    "petal2": {
+      "hex": "#3a2430",
+      "rgb": [
+        58,
+        36,
+        48
+      ],
+      "name": "Ink",
+      "group": "Petal",
+      "use": "Main text"
+    },
+    "petal3": {
+      "hex": "#22121a",
+      "rgb": [
+        34,
+        18,
+        26
+      ],
+      "name": "Bright",
+      "group": "Petal",
+      "use": "Selected and emphasised text"
+    },
+    "bloom0": {
+      "hex": "#933f53",
+      "rgb": [
+        147,
+        63,
+        83
+      ],
+      "name": "Deep Rose",
+      "group": "Bloom",
+      "use": "Primary buttons, active toggles, focus fill"
+    },
+    "bloom1": {
+      "hex": "#a24a5f",
+      "rgb": [
+        162,
+        74,
+        95
+      ],
+      "name": "Rose",
+      "group": "Bloom",
+      "use": "Headings, accent bars, cursor, keywords"
+    },
+    "bloom2": {
+      "hex": "#8a3449",
+      "rgb": [
+        138,
+        52,
+        73
+      ],
+      "name": "Blush",
+      "group": "Bloom",
+      "use": "Links, highlights"
+    },
+    "storm": {
+      "hex": "#b0365e",
+      "rgb": [
+        176,
+        54,
+        94
+      ],
+      "name": "Storm",
+      "group": "Weather",
+      "use": "Danger buttons and fills (crashes, delete)"
+    },
+    "red": {
+      "hex": "#b8384f",
+      "rgb": [
+        184,
+        56,
+        79
+      ],
+      "name": "Thunder",
+      "group": "Weather",
+      "use": "Errors, deletions"
+    },
+    "amber": {
+      "hex": "#9a5a0f",
+      "rgb": [
+        154,
+        90,
+        15
+      ],
+      "name": "Sunset",
+      "group": "Weather",
+      "use": "Warnings, numbers, modified"
+    },
+    "green": {
+      "hex": "#28744a",
+      "rgb": [
+        40,
+        116,
+        74
+      ],
+      "name": "Clear",
+      "group": "Weather",
+      "use": "Success, strings, additions"
+    },
+    "cyan": {
+      "hex": "#24706e",
+      "rgb": [
+        36,
+        112,
+        110
+      ],
+      "name": "Mist",
+      "group": "Weather",
+      "use": "Types, info"
+    },
+    "blue": {
+      "hex": "#3461ad",
+      "rgb": [
+        52,
+        97,
+        173
+      ],
+      "name": "Rain",
+      "group": "Weather",
+      "use": "Functions, information"
+    },
+    "sky": {
+      "hex": "#3767b3",
+      "rgb": [
+        55,
+        103,
+        179
+      ],
+      "name": "Sky",
+      "group": "Weather",
+      "use": "Bright blue, properties"
+    },
+    "lilac": {
+      "hex": "#7350b8",
+      "rgb": [
+        115,
+        80,
+        184
+      ],
+      "name": "Lilac",
+      "group": "Weather",
+      "use": "Constants, panel messages"
+    },
+    "dusk": {
+      "hex": "#6b47a6",
+      "rgb": [
+        107,
+        71,
+        166
+      ],
+      "name": "Dusk",
+      "group": "Weather",
+      "use": "Night-time accent, decorators"
+    },
+    "snow": {
+      "hex": "#556070",
+      "rgb": [
+        85,
+        96,
+        112
+      ],
+      "name": "Snow",
+      "group": "Weather",
+      "use": "Cool white, operators"
+    }
+  },
+  "roles": {
+    "background": {
+      "color": "night1",
+      "hex": "#fbf4f5"
+    },
+    "surface": {
+      "color": "night2",
+      "hex": "#f5e9ec"
+    },
+    "raised": {
+      "color": "night3",
+      "hex": "#ecd9de"
+    },
+    "frame": {
+      "color": "night0",
+      "hex": "#efe2e5"
+    },
+    "border": {
+      "color": "night4",
+      "hex": "#dcc0c7"
+    },
+    "text": {
+      "color": "petal2",
+      "hex": "#3a2430"
+    },
+    "textMuted": {
+      "color": "petal1",
+      "hex": "#6a5160"
+    },
+    "textFaint": {
+      "color": "petal0",
+      "hex": "#8a7180"
+    },
+    "textBright": {
+      "color": "petal3",
+      "hex": "#22121a"
+    },
+    "accent": {
+      "color": "bloom1",
+      "hex": "#a24a5f"
+    },
+    "accentStrong": {
+      "color": "bloom0",
+      "hex": "#933f53"
+    },
+    "link": {
+      "color": "bloom2",
+      "hex": "#8a3449"
+    },
+    "error": {
+      "color": "red",
+      "hex": "#b8384f"
+    },
+    "danger": {
+      "color": "storm",
+      "hex": "#b0365e"
+    },
+    "warning": {
+      "color": "amber",
+      "hex": "#9a5a0f"
+    },
+    "success": {
+      "color": "green",
+      "hex": "#28744a"
+    },
+    "info": {
+      "color": "blue",
+      "hex": "#3461ad"
+    },
+    "cursor": {
+      "color": "bloom1",
+      "hex": "#a24a5f"
+    },
+    "selection": {
+      "color": "night3",
+      "hex": "#ecd9de"
+    },
+    "selectionText": {
+      "color": "petal3",
+      "hex": "#22121a"
+    }
+  },
+  "ansi": {
+    "black": "#3a2430",
+    "red": "#b8384f",
+    "green": "#28744a",
+    "yellow": "#9a5a0f",
+    "blue": "#3461ad",
+    "magenta": "#a24a5f",
+    "cyan": "#24706e",
+    "white": "#dcc0c7",
+    "brightBlack": "#6a5160",
+    "brightRed": "#c8485f",
+    "brightGreen": "#358a59",
+    "brightYellow": "#ad6a1c",
+    "brightBlue": "#4a73bd",
+    "brightMagenta": "#b8606f",
+    "brightCyan": "#2e807d",
+    "brightWhite": "#fbf4f5"
+  }
+}

@@ -3,6 +3,7 @@
 const L = require('./lib');
 const { P, c } = L;
 const CATALOG = require('./catalog');
+const D = require('./dawn');
 
 // What search engines and link previews read: the site's address, a picture, and a schema.org description
 const SITE = 'https://edx-x11.github.io/E_DX-Rose/';
@@ -31,8 +32,9 @@ function readme() {
     '<h1 align="center">' + P.name + '</h1>\n<p align="center">' + P.description + '<br><b><a href="https://edx-x11.github.io/E_DX-Rose/">See the palette and copy colours</a></b></p>\n\n' +
     P.name + ' started as the theme of the E_DX weather app and EDX Screen Terminal Plus. It is a dark rose palette: night backgrounds with a hint of plum, soft petal text, ' +
     'bloom pinks for anything you can click, and weather colours (storm, amber, green, sky…) for status and syntax. Like [Nord](https://www.nordtheme.com/), it is one palette with ' +
-    'many ports, so your terminal, editor, desktop, browser and your own designs can all match.\n\n';
-  r += '## Contents\n\n- [The palette](#the-palette)\n- [Roles: which colour to use for what](#roles-which-colour-to-use-for-what)\n- [Ports](#ports)\n' +
+    'many ports, so your terminal, editor, desktop, browser and your own designs can all match.\n\n' +
+    'It also comes in a light version, **' + D.DAWN.name + '**: soft blush backgrounds, deep plum text and rose accents, made for daytime. See [Rose Dawn (light)](#rose-dawn-light).\n\n';
+  r += '## Contents\n\n- [The palette](#the-palette)\n- [Rose Dawn (light)](#rose-dawn-light)\n- [Roles: which colour to use for what](#roles-which-colour-to-use-for-what)\n- [Ports](#ports)\n' +
     CATALOG.map(function (g) { return '  - [' + g.group + '](#' + g.group.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/ /g, '-') + ')'; }).join('\n') +
     '\n- [Using it in your own UI](#using-it-in-your-own-ui)\n- [Making changes](#making-changes)\n- [Credits](#credits)\n- [Licence](#licence)\n\n';
   r += '## The palette\n\n';
@@ -46,6 +48,9 @@ function readme() {
     const b = 'bright' + k[0].toUpperCase() + k.slice(1);
     r += '| ' + k + ' | ' + swatch(P.ansi[k]) + ' `' + P.ansi[k] + '` | ' + b + ' | ' + swatch(P.ansi[b]) + ' `' + P.ansi[b] + '` |\n';
   });
+  r += '\n## Rose Dawn (light)\n\n<p align="center"><img src="ports/design/swatches-dawn.svg" alt="The E_DX Rose Dawn palette" width="900"></p>\n\n' + D.DAWN.description + ' Every colour keeps its id and its job; only the shade changes, so a design made with the roles works in both.\n\n' +
+    '| Id | Name | Dark | Dawn |\n|---|---|---|---|\n' + L.allColors().map(function (x) { const d = D.DAWN.colors[x.id]; return '| `' + x.id + '` | ' + x.name + ' | ' + swatch(x.hex) + ' `' + x.hex + '` | ' + swatch(d) + ' `' + d + '` |'; }).join('\n') + '\n\n' +
+    '**Getting it:** ' + D.RULE + ' Where that differs:\n\n| Port | Rose Dawn |\n|---|---|\n' + D.WHERE.map(function (w) { return '| ' + w[0] + ' | ' + w[1] + ' |'; }).join('\n') + '\n';
   r += '\n## Roles: which colour to use for what\n\nPorts use these roles, so the palette reads the same way everywhere. Use them in your own designs too.\n\n| Role | Colour | Hex |\n|---|---|---|\n';
   Object.keys(P.roles).forEach(function (k) { r += '| `' + k + '` | `' + P.roles[k] + '` | ' + swatch(c[k]) + ' `' + c[k] + '` |\n'; });
   r += '\nEvery text role passes WCAG AA (4.5:1) on `background` and `surface`; `tests/validate.py` checks this on every change.\n\n## Ports\n\n' +
@@ -107,8 +112,10 @@ function site() {
   const ui = '<div class="ui"><div class="card"><h4>Glasgow</h4><div style="color:var(--petal1)">Light rain, 7°C</div><div style="margin-top:8px"><span class="pill" style="background:var(--night3);color:var(--sky)">Rain 80%</span><span class="pill" style="background:var(--night3);color:var(--amber)">Wind 24 mph</span></div></div>' +
     '<div class="card" style="border-top-color:var(--green)"><h4>Server running</h4><div style="color:var(--petal1)">2 players online · 20 TPS</div></div><a class="btn" href="#ports">Primary button</a> <a class="btn alt" href="#ports">Secondary</a></div>';
   let h = '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + P.name + ': dark rose colour theme for terminals, editors and Discord</title>\n<meta name="description" content="' + esc(P.description) + '">\n<meta name="theme-color" content="' + c.background + '">\n' + seoHead() + '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22%3E%3Ccircle cx=%225%22 cy=%225%22 r=%225%22 fill=%22%23e7a3ad%22/%3E%3C/svg%3E">\n<style>' + css + '</style>\n</head>\n<body>\n' +
-    '<header><h1>' + P.name + '</h1><p>' + esc(P.description) + ' Click any colour to copy it.</p><div class="links"><a class="btn" href="#ports">Get a port</a><a class="btn alt" href="' + REPO + '">GitHub</a><a class="btn alt" href="' + REPO + '/archive/refs/heads/main.zip">Download everything</a><a class="btn alt" href="edx-rose.css">edx-rose.css</a></div></header>\n<main>\n';
+    '<header><h1>' + P.name + '</h1><p>' + esc(P.description) + ' Click any colour to copy it.</p><div class="links"><a class="btn" href="#ports">Get a port</a><a class="btn alt" href="' + REPO + '">GitHub</a><a class="btn alt" href="' + REPO + '/archive/refs/heads/main.zip">Download everything</a><a class="btn alt" href="#dawn">Light version</a><a class="btn alt" href="edx-rose.css">edx-rose.css</a></div></header>\n<main>\n';
   P.groups.forEach(function (g) { h += '<h2>' + esc(g.name) + '</h2><p>' + esc(g.about) + '</p><div class="grid">' + g.colors.map(function (x) { return card(x); }).join('') + '</div>\n'; });
+  h += '<h2 id="dawn">' + esc(D.DAWN.name) + '</h2><p>' + esc(D.DAWN.description) + ' Same ids and jobs, lighter shades. Every port comes in it too: the same file with <code>-dawn</code> in its name.</p><div class="grid">' +
+    L.allColors().map(function (x) { return card({ name: x.name, id: x.id, hex: D.DAWN.colors[x.id], use: x.use }); }).join('') + '</div>\n';
   h += '<h2>Terminal colours</h2><p>The ANSI 16 that every terminal port uses. Top row normal, bottom row bright.</p><div class="ansi">' +
     L.ANSI_ORDER.map(function (k) { return card({ name: k, id: '', hex: A[k], use: '' }, false); }).join('') + '</div>\n';
   h += '<h2>Preview</h2><p>How the palette looks in code, a terminal and an app.</p><div class="preview"><div class="win"><div class="bar">weather.js</div><pre>' + code + '</pre></div><div class="win"><div class="bar">Terminal</div><pre>' + term + '</pre></div><div class="win" style="grid-column:1/-1"><div class="bar">App UI</div>' + ui + '</div></div>\n';

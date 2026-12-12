@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- E_DX Rose Dawn 1.0.6 (https://github.com/Edx-X11/E_DX-Rose, MIT) -->
+<resources>
+    <color name="edx_dawn_night0">#efe2e5</color>
+    <color name="edx_dawn_night1">#fbf4f5</color>
+    <color name="edx_dawn_night2">#f5e9ec</color>
+    <color name="edx_dawn_night3">#ecd9de</color>
+    <color name="edx_dawn_night4">#dcc0c7</color>
+    <color name="edx_dawn_petal0">#8a7180</color>
+    <color name="edx_dawn_petal1">#6a5160</color>
+    <color name="edx_dawn_petal2">#3a2430</color>
+    <color name="edx_dawn_petal3">#22121a</color>
+    <color name="edx_dawn_bloom0">#933f53</color>
+    <color name="edx_dawn_bloom1">#a24a5f</color>
+    <color name="edx_dawn_bloom2">#8a3449</color>
+    <color name="edx_dawn_storm">#b0365e</color>
+    <color name="edx_dawn_red">#b8384f</color>
+    <color name="edx_dawn_amber">#9a5a0f</color>
+    <color name="edx_dawn_green">#28744a</color>
+    <color name="edx_dawn_cyan">#24706e</color>
+    <color name="edx_dawn_blue">#3461ad</color>
+    <color name="edx_dawn_sky">#3767b3</color>
+    <color name="edx_dawn_lilac">#7350b8</color>
+    <color name="edx_dawn_dusk">#6b47a6</color>
+    <color name="edx_dawn_snow">#556070</color>
+    <color name="edx_dawn_background">@color/edx_dawn_night1</color>
+    <color name="edx_dawn_surface">@color/edx_dawn_night2</color>
+    <color name="edx_dawn_raised">@color/edx_dawn_night3</color>
+    <color name="edx_dawn_frame">@color/edx_dawn_night0</color>
+    <color name="edx_dawn_border">@color/edx_dawn_night4</color>
+    <color name="edx_dawn_text">@color/edx_dawn_petal2</color>
+    <color name="edx_dawn_text_muted">@color/edx_dawn_petal1</color>
+    <color name="edx_dawn_text_faint">@color/edx_dawn_petal0</color>
+    <color name="edx_dawn_text_bright">@color/edx_dawn_petal3</color>
+    <color name="edx_dawn_accent">@color/edx_dawn_bloom1</color>
+    <color name="edx_dawn_accent_strong">@color/edx_dawn_bloom0</color>
+    <color name="edx_dawn_link">@color/edx_dawn_bloom2</color>
+    <color name="edx_dawn_error">@color/edx_dawn_red</color>
+    <color name="edx_dawn_danger">@color/edx_dawn_storm</color>
+    <color name="edx_dawn_warning">@color/edx_dawn_amber</color>
+    <color name="edx_dawn_success">@color/edx_dawn_green</color>
+    <color name="edx_dawn_info">@color/edx_dawn_blue</color>
+    <color name="edx_dawn_cursor">@color/edx_dawn_bloom1</color>
+    <color name="edx_dawn_selection">@color/edx_dawn_night3</color>
+    <color name="edx_dawn_selection_text">@color/edx_dawn_petal3</color>
+</resources>

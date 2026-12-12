@@ -1,0 +1,23 @@
+{
+  "name": "E_DX Rose Dawn",
+  "background": "#fbf4f5",
+  "foreground": "#3a2430",
+  "cursorColor": "#a24a5f",
+  "selectionBackground": "#dcc0c7",
+  "black": "#3a2430",
+  "red": "#b8384f",
+  "green": "#28744a",
+  "yellow": "#9a5a0f",
+  "blue": "#3461ad",
+  "purple": "#a24a5f",
+  "cyan": "#24706e",
+  "white": "#dcc0c7",
+  "brightBlack": "#6a5160",
+  "brightRed": "#c8485f",
+  "brightGreen": "#358a59",
+  "brightYellow": "#ad6a1c",
+  "brightBlue": "#4a73bd",
+  "brightPurple": "#b8606f",
+  "brightCyan": "#2e807d",
+  "brightWhite": "#fbf4f5"
+}
