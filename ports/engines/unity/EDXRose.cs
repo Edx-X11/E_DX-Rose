@@ -1,4 +1,4 @@
-// E_DX Rose 1.0.0
+// E_DX Rose 1.0.1
 // https://github.com/Edx-X11/E_DX-Rose (MIT). Made by build/build.js from palette.json.
 // Drop into Assets/ (any folder). Use EDXRose.Night1, EDXRose.Accent, ... from C#.
 // Works in normal Unity scripts and UdonSharp field values (Color is supported there).
