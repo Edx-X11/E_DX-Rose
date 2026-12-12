@@ -3,7 +3,7 @@
   <rect width="100%" height="100%" rx="18" fill="#0f080c"/>
   <rect x="0" y="0" width="100%" height="6" rx="3" fill="#e7a3ad"/>
   <text x="40" y="62" font-size="34" font-weight="700" fill="#fff4f6">E_DX Rose</text>
-  <text x="40" y="90" font-size="16" fill="#b9a0a7">22 colours · v1.0.1</text>
+  <text x="40" y="90" font-size="16" fill="#b9a0a7">22 colours · v1.0.6</text>
   <g>
     <rect x="74" y="110" width="140" height="110" rx="10" fill="#0f080c" stroke="#4a2735"/>
     <text x="78" y="242" font-size="15" font-weight="600" fill="#f1dfe3">night0</text>

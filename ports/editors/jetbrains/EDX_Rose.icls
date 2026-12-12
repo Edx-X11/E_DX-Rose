@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- E_DX Rose 1.0.1 (https://github.com/Edx-X11/E_DX-Rose, MIT) -->
+<!-- E_DX Rose 1.0.6 (https://github.com/Edx-X11/E_DX-Rose, MIT) -->
 <scheme name="E_DX Rose" version="142" parent_scheme="Darcula">
   <colors>
     <option name="CARET_COLOR" value="e7a3ad" />

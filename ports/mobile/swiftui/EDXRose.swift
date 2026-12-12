@@ -1,4 +1,4 @@
-// E_DX Rose 1.0.1
+// E_DX Rose 1.0.6
 // https://github.com/Edx-X11/E_DX-Rose (MIT). Made by build/build.js from palette.json.
 import SwiftUI
 

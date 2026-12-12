@@ -1,4 +1,4 @@
-// E_DX Rose 1.0.1: Tailwind CSS v3 preset
+// E_DX Rose 1.0.6: Tailwind CSS v3 preset
 // https://github.com/Edx-X11/E_DX-Rose (MIT). Made by build/build.js from palette.json.
 // tailwind.config.js: presets: [require("./edx-rose.preset.js")] then use bg-edx-night1, text-edx-text...
 module.exports = {

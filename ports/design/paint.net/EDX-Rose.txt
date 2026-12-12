@@ -1,4 +1,4 @@
-; E_DX Rose 1.0.1 palette for Paint.NET (https://github.com/Edx-X11/E_DX-Rose, MIT)
+; E_DX Rose 1.0.6 palette for Paint.NET (https://github.com/Edx-X11/E_DX-Rose, MIT)
 ; Copy to Documents\paint.net App Files\Palettes
 FF0F080C
 FF160C12
