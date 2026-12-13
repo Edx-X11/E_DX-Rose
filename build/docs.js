@@ -6,7 +6,7 @@ const CATALOG = require('./catalog');
 const D = require('./dawn');
 
 // What search engines and link previews read: the site's address, a picture, and a schema.org description
-const SITE = 'https://edx-x11.github.io/E_DX-Rose/';
+const SITE = 'https://rose.etworks.xyz/';
 function seoHead() {
   const ld = { '@context': 'https://schema.org', '@type': 'CreativeWork', name: P.name, alternateName: ['EDX Rose', 'E_DX Rose theme', 'edx-rose'],
     description: P.description + ' Ports for terminals, editors, desktops, design tools, the web and apps including Discord and Firefox.',
