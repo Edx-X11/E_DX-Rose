@@ -50,7 +50,7 @@ jobs:
       - name: Assemble the site
         run: |
           mkdir -p _site
-          cp site/index.html _site/
+          cp site/index.html site/edx-load.css site/edx-load.js site/edx-logo.png _site/
           cp ports/web/css/edx-rose.css ports/design/swatches.svg ports/web/json/edx-rose.json _site/
           cp ports/web/css/edx-rose-dawn.css ports/design/swatches-dawn.svg ports/web/json/edx-rose-dawn.json _site/
           touch _site/.nojekyll
