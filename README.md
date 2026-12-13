@@ -2,7 +2,7 @@
 <p align="center"><img src="ports/design/swatches.svg" alt="The E_DX Rose palette" width="900"></p>
 
 <h1 align="center">E_DX Rose</h1>
-<p align="center">A warm, dark rose palette: deep rose-black backgrounds, soft blush text and weather-coloured signals. Made for the EDX Live Weather apps and E_DX SCREEN TERMINAL PLUS.<br><b><a href="https://edx-x11.github.io/E_DX-Rose/">See the palette and copy colours</a></b></p>
+<p align="center">A warm, dark rose palette: deep rose-black backgrounds, soft blush text and weather-coloured signals. Made for the EDX Live Weather apps and E_DX SCREEN TERMINAL PLUS.<br><b><a href="https://rose.etworks.xyz/">See the palette and copy colours</a></b></p>
 
 E_DX Rose started as the theme of the E_DX weather app and EDX Screen Terminal Plus. It is a dark rose palette: night backgrounds with a hint of plum, soft petal text, bloom pinks for anything you can click, and weather colours (storm, amber, green, sky…) for status and syntax. Like [Nord](https://www.nordtheme.com/), it is one palette with many ports, so your terminal, editor, desktop, browser and your own designs can all match.
 
@@ -202,7 +202,7 @@ Every file is in [`ports/`](ports). Download the repo as a [zip](https://github.
 The quickest way is the CSS file:
 
 ```css
-@import url("https://edx-x11.github.io/E_DX-Rose/edx-rose.css");
+@import url("https://rose.etworks.xyz/edx-rose.css");
 
 body   { background: var(--edx-background); color: var(--edx-text); }
 .card  { background: var(--edx-surface); border: 1px solid var(--edx-border); }

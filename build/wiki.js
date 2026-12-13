@@ -12,7 +12,7 @@ const CATALOG = require('./catalog');
 const out = process.argv[2];
 if (!out) { console.error('Usage: node build/wiki.js <wiki folder>'); process.exit(2); }
 const REPO = 'https://github.com/Edx-X11/E_DX-Rose';
-const SITE = 'https://edx-x11.github.io/E_DX-Rose/';
+const SITE = 'https://rose.etworks.xyz/';
 const sw = function (hex) { return '<img src="https://img.shields.io/badge/-' + hex.slice(1) + '-' + hex.slice(1) + '?style=flat-square" alt="' + hex + '" height="16">'; };
 const slug = function (g) { return g.replace(/ and /g, '-and-').replace(/[^A-Za-z0-9-]+/g, '-').replace(/-+/g, '-').replace(/-$/, ''); };
 const pages = {};
