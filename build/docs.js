@@ -8,11 +8,15 @@ const D = require('./dawn');
 // What search engines and link previews read: the site's address, a picture, and a schema.org description
 const SITE = 'https://rose.etworks.xyz/';
 function seoHead() {
-  const ld = { '@context': 'https://schema.org', '@type': 'CreativeWork', name: P.name, alternateName: ['EDX Rose', 'E_DX Rose theme', 'edx-rose'],
+  const ld = { '@context': 'https://schema.org', '@type': 'CreativeWork', '@id': SITE + '#app', name: P.name, alternateName: ['EDX Rose', 'E_DX Rose theme', 'edx-rose'],
     description: P.description + ' Ports for terminals, editors, desktops, design tools, the web and apps including Discord and Firefox.',
     url: SITE, image: SITE + 'swatches.svg', genre: 'Colour theme', license: 'https://opensource.org/licenses/MIT', version: P.version,
     isAccessibleForFree: true, keywords: 'colour theme, color scheme, dark theme, rose, pink, terminal theme, VS Code theme, Discord theme, Firefox theme',
-    author: { '@type': 'Person', name: 'Maddie/Matta', alternateName: 'E_DX', url: 'https://maddie.etworks.xyz/', sameAs: ['https://github.com/Edx-X11', 'https://orcid.org/0009-0005-7074-9329'] },
+    // one stable id per project and one shared person across every etworks.xyz site, so search engines tie E_DX Rose to its maker
+    author: { '@type': 'Person', '@id': 'https://maddie.etworks.xyz/#me', name: 'Maddie/Matta', alternateName: ['E_DX', 'Edx-X11', 'Maddie', 'Matta'],
+      url: 'https://maddie.etworks.xyz/', sameAs: ['https://github.com/Edx-X11', 'https://etworks.xyz/'] },
+    creator: { '@id': 'https://maddie.etworks.xyz/#me' }, publisher: { '@id': 'https://maddie.etworks.xyz/#me' },
+    disambiguatingDescription: 'E_DX Rose is a rose colour theme and palette, dark or light, ported to terminals, editors, desktops and apps, made by Maddie/Matta (E_DX).',
     sameAs: ['https://github.com/Edx-X11/E_DX-Rose'] };
   return '<link rel="canonical" href="' + SITE + '">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="' + esc(P.name) + '">\n' +
     '<meta property="og:title" content="' + esc(P.name) + ': a dark rose colour theme for every app">\n<meta property="og:description" content="' + esc(P.description) + '">\n' +
