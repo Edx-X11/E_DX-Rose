@@ -29,7 +29,7 @@ const swatch = function (hex) { return '<img src="https://img.shields.io/badge/-
 function readme() {
   let r = '<!-- Made by build/build.js from palette.json and build/catalog.js. Edit those, not this file. -->\n' +
     '<p align="center"><img src="ports/design/swatches.svg" alt="The E_DX Rose palette" width="900"></p>\n\n' +
-    '<h1 align="center">' + P.name + '</h1>\n<p align="center">' + P.description + '<br><b><a href="https://edx-x11.github.io/E_DX-Rose/">See the palette and copy colours</a></b></p>\n\n' +
+    '<h1 align="center">' + P.name + '</h1>\n<p align="center">' + P.description + '<br><b><a href="https://rose.etworks.xyz/">See the palette and copy colours</a></b></p>\n\n' +
     P.name + ' started as the theme of the E_DX weather app and EDX Screen Terminal Plus. It is a dark rose palette: night backgrounds with a hint of plum, soft petal text, ' +
     'bloom pinks for anything you can click, and weather colours (storm, amber, green, sky…) for status and syntax. Like [Nord](https://www.nordtheme.com/), it is one palette with ' +
     'many ports, so your terminal, editor, desktop, browser and your own designs can all match.\n\n' +
@@ -61,7 +61,7 @@ function readme() {
     r += '\n';
   });
   r += '## Using it in your own UI\n\n**Downloads:** every port, a zip per group, the VS Code `.vsix` and the swatch files are on the [Releases page](' + REPO + '/releases/latest). ' +
-    '**npm:** `npm install @edx-x11/edx-rose --registry=https://npm.pkg.github.com` gives you the CSS, SCSS, Less, Tailwind, JSON and design tokens (`@edx-x11/edx-rose/css`, `/scss`, `/tailwind`...).\n\nThe quickest way is the CSS file:\n\n```css\n@import url("https://edx-x11.github.io/E_DX-Rose/edx-rose.css");\n\nbody   { background: var(--edx-background); color: var(--edx-text); }\n.card  { background: var(--edx-surface); border: 1px solid var(--edx-border); }\n.muted { color: var(--edx-text-muted); }\na, .accent { color: var(--edx-accent); }\nbutton { background: var(--edx-accent-strong); color: var(--edx-text-bright); }\n```\n\n' +
+    '**npm:** `npm install @edx-x11/edx-rose --registry=https://npm.pkg.github.com` gives you the CSS, SCSS, Less, Tailwind, JSON and design tokens (`@edx-x11/edx-rose/css`, `/scss`, `/tailwind`...).\n\nThe quickest way is the CSS file:\n\n```css\n@import url("https://rose.etworks.xyz/edx-rose.css");\n\nbody   { background: var(--edx-background); color: var(--edx-text); }\n.card  { background: var(--edx-surface); border: 1px solid var(--edx-border); }\n.muted { color: var(--edx-text-muted); }\na, .accent { color: var(--edx-accent); }\nbutton { background: var(--edx-accent-strong); color: var(--edx-text-bright); }\n```\n\n' +
     'A few rules keep things looking like ' + P.name + ':\n\n' +
     '- Backgrounds step up from `night0` (frame) to `night1` (page) to `night2` (cards) to `night3` (hover, selection). Use `night4` only for borders.\n' +
     '- Body text is `petal2`; secondary text `petal1`; hints `petal0`. Keep `petal3` for headings and text on pink buttons.\n' +
